@@ -93,8 +93,9 @@ final class TripDetectorTests: XCTestCase {
         report.access = "limited"
         report.library.total = 100
         report.library.withLocation = 10
-        // Ограниченный доступ, мало геометок, дом не найден — тексты зависят от языка, проверяем суть.
-        XCTAssertEqual(report.hints.count, 3)
+        // Ограниченный доступ, мало геометок, дом не найден (и совет указать его вручную) —
+        // тексты зависят от языка, проверяем суть.
+        XCTAssertEqual(report.hints.count, 4)
         XCTAssertTrue(report.hints[0].contains("100"))
         XCTAssertTrue(report.hints[1].contains("10"))
     }

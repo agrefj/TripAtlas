@@ -24,10 +24,28 @@ GET /reverse?format=jsonv2&lat=…&lon=…&zoom=10&polygon_geojson=1&polygon_thr
   polygon_threshold=0.0005`). Другие пути — 404, другие параметры — 400, другие методы — 403.
   Лимит — 30 запросов в секунду с адреса (по `CF-Connecting-IP`, всплеск до 30): приложение шлёт
   до 12 в секунду, по три сразу, так что хватает и двум телефонам в одной сети. В журнал доступа
-  пишется только путь, а журнал ошибок (где nginx повторил бы строку запроса) — только критические
-  ошибки, так что координат в логах нет.
+  пишутся только время, путь, код и размер ответа — без строки запроса и без IP-адресов (адреса
+  для лимита nginx держит только в памяти), а журнал ошибок (где nginx повторил бы строку запроса) —
+  только критические ошибки. Так в логах нет ни координат, ни адресов — это обещает политика
+  конфиденциальности.
+- **Страницы для App Store** — `/privacy` (политика конфиденциальности) и `/support` (поддержка),
+  на 10 языках приложения: [site/](site) монтируется в контейнер nginx как `/srv/site`; `/` ведёт
+  на `/support`. Эти адреса указаны в настройках приложения и в App Store Connect.
+- **Контейнер nginx** `geo-front` (журнал Docker — не больше 3 файлов по 10 МБ):
+  ```bash
+  docker run -d --name geo-front --network host --restart unless-stopped \
+    --log-opt max-size=10m --log-opt max-file=3 \
+    -v /opt/tripatlas-geo/nginx.conf:/etc/nginx/nginx.conf:ro \
+    -v /opt/tripatlas-geo/site:/srv/site:ro nginx:1.28
+  ```
+  Правка конфигурации: проверить новый файл во временном контейнере, затем переписать
+  `/opt/tripatlas-geo/nginx.conf` на месте (`cat new > nginx.conf` — `mv` сломал бы монтирование
+  файла) и выполнить `docker exec geo-front nginx -t && docker exec geo-front nginx -s reload`.
 - **Cloudflare Tunnel** `tripatlas-geo` ([tunnel_setup.sh](tunnel_setup.sh)): входящих портов нет.
   На ВМ лежат только учётные данные самого туннеля (`/etc/cloudflared`), сертификат аккаунта удалён.
+  `loglevel: fatal`: на обычном уровне cloudflared пишет неудачный или прерванный запрос с полным
+  адресом, то есть с координатами; состояние туннеля видно по `systemctl status cloudflared`
+  и метрикам на `127.0.0.1:20241/metrics`.
 
 ## Данные
 
@@ -71,8 +89,8 @@ GET /reverse?format=jsonv2&lat=…&lon=…&zoom=10&polygon_geojson=1&polygon_thr
    сверить с сохранёнными ответами публичного сервера.
    Скрипт откажется работать, если такой том уже есть: иначе Docker взял бы старую базу
    и импорт бы не прошёл.
-3. Переключить `proxy_pass` в `nginx.conf` на новый порт, `docker restart geo-front`, проверить
-   `/status` снаружи.
+3. Переключить `proxy_pass` в `nginx.conf` на новый порт (переписать файл на месте, см. выше),
+   `docker exec geo-front nginx -s reload`, проверить `/status` снаружи.
 4. Удалить старый контейнер и его том (`docker rm -f nominatim && docker volume rm nominatim-db`)
    и файл планеты.
 

@@ -93,6 +93,15 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link(destination: Self.privacyPolicyURL) {
+                        Label(L("Политика конфиденциальности"), systemImage: "hand.raised")
+                    }
+                    Link(destination: Self.supportURL) {
+                        Label(L("Поддержка"), systemImage: "questionmark.circle")
+                    }
+                }
+
+                Section {
                     Label(L("Фото анализируются только на устройстве. Для названий городов (Apple) и их границ (сервер TripAtlas на данных OpenStreetMap) отправляются лишь координаты."), systemImage: "lock.shield")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -109,4 +118,8 @@ struct SettingsView: View {
             }
         }
     }
+
+    /// Страницы на сервере границ (Server/geo/site): те же адреса указаны в App Store Connect.
+    static let privacyPolicyURL = URL(string: "https://geo.agstatus.online/privacy")!
+    static let supportURL = URL(string: "https://geo.agstatus.online/support")!
 }

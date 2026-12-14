@@ -2909,7 +2909,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permitiste el acceso solo a las fotos seleccionadas, así que no se encontraron todos los viajes. Abre Fotos → «Acceso completo»."
+            "value" : "Permitiste el acceso solo a las fotos seleccionadas, así que no se encontraron todos los viajes. Abre Fotos → «Acceso total»."
           }
         },
         "fr" : {
@@ -3086,67 +3086,67 @@
         }
       }
     },
-    "Геометка есть только у %@%% снимков. Проверьте Настройки → Конфиденциальность → Службы геолокации → Камера. Фото из мессенджеров и с других камер обычно без геометки." : {
+    "Геометка есть только у %@%% снимков. Проверьте Настройки → Конфиденциальность и безопасность → Службы геолокации → Камера. Фото из мессенджеров и с других камер обычно без геометки." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nur %@%% der Fotos haben einen Ort. Prüfe Einstellungen → Datenschutz → Ortungsdienste → Kamera. Fotos aus Messengern und von anderen Kameras haben meist keinen Ort."
+            "value" : "Nur %@%% der Fotos haben einen Ort. Prüfe Einstellungen → Datenschutz & Sicherheit → Ortungsdienste → Kamera. Fotos aus Messengern und von anderen Kameras haben meist keinen Ort."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only %@%% of photos have a location. Check Settings → Privacy → Location Services → Camera. Photos from messengers and other cameras usually have no location."
+            "value" : "Only %@%% of photos have a location. Check Settings → Privacy & Security → Location Services → Camera. Photos from messengers and other cameras usually have no location."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo el %@%% de las fotos tiene ubicación. Revisa Ajustes → Privacidad → Localización → Cámara. Las fotos de mensajería y de otras cámaras no suelen tener ubicación."
+            "value" : "Solo el %@%% de las fotos tiene ubicación. Revisa Ajustes → Privacidad y seguridad → Localización → Cámara. Las fotos de mensajería y de otras cámaras no suelen tener ubicación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seules %@%% des photos ont une position. Vérifiez Réglages → Confidentialité → Service de localisation → Appareil photo. Les photos des messageries et d’autres appareils n’en ont généralement pas."
+            "value" : "Seules %@%% des photos ont une position. Vérifiez Réglages → Confidentialité et sécurité → Service de localisation → Appareil photo. Les photos des messageries et d’autres appareils n’en ont généralement pas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo il %@%% delle foto ha la posizione. Controlla Impostazioni → Privacy → Localizzazione → Fotocamera. Le foto dei messenger e di altre fotocamere di solito non ce l’hanno."
+            "value" : "Solo il %@%% delle foto ha la posizione. Controlla Impostazioni → Privacy e sicurezza → Localizzazione → Fotocamera. Le foto dei messenger e di altre fotocamere di solito non ce l’hanno."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "位置情報がある写真は%@%%だけです。設定→プライバシー→位置情報サービス→カメラを確認してください。メッセージアプリや他のカメラの写真には通常位置情報がありません。"
+            "value" : "位置情報がある写真は%@%%だけです。設定→プライバシーとセキュリティ→位置情報サービス→カメラを確認してください。メッセージアプリや他のカメラの写真には通常位置情報がありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "사진의 %@%%만 위치 정보가 있습니다. 설정 → 개인정보 보호 → 위치 서비스 → 카메라를 확인하세요. 메신저나 다른 카메라 사진에는 보통 위치가 없습니다."
+            "value" : "사진의 %@%%만 위치 정보가 있습니다. 설정 → 개인정보 보호 및 보안 → 위치 서비스 → 카메라를 확인하세요. 메신저나 다른 카메라 사진에는 보통 위치가 없습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Só %@%% das fotos têm localização. Verifique Ajustes → Privacidade → Serviços de Localização → Câmera. Fotos de mensageiros e outras câmeras geralmente não têm localização."
+            "value" : "Só %@%% das fotos têm localização. Verifique Ajustes → Privacidade e Segurança → Serviços de Localização → Câmera. Fotos de mensageiros e outras câmeras geralmente não têm localização."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Геометка есть только у %@%% снимков. Проверьте Настройки → Конфиденциальность → Службы геолокации → Камера. Фото из мессенджеров и с других камер обычно без геометки."
+            "value" : "Геометка есть только у %@%% снимков. Проверьте Настройки → Конфиденциальность и безопасность → Службы геолокации → Камера. Фото из мессенджеров и с других камер обычно без геометки."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只有 %@%% 的照片带有位置信息。请检查“设置”→“隐私”→“定位服务”→“相机”。来自聊天软件和其他相机的照片通常没有位置信息。"
+            "value" : "只有 %@%% 的照片带有位置信息。请检查“设置”→“隐私与安全性”→“定位服务”→“相机”。来自聊天软件和其他相机的照片通常没有位置信息。"
           }
         }
       }
@@ -4451,67 +4451,67 @@
         }
       }
     },
-    "Доступ только к выбранным фото (%@ шт.) — поездки ищутся только среди них. Нужен полный доступ: Настройки → Путешествия → Фото → «Полный доступ»." : {
+    "Доступ только к выбранным фото (%@ шт.) — поездки ищутся только среди них. Нужен полный доступ: Настройки → Приложения → Путешествия → Фото → «Полный доступ»." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nur Zugriff auf ausgewählte Fotos (%@) – Reisen werden nur darin gesucht. Voller Zugriff nötig: Einstellungen → TripAtlas → Fotos → „Voller Zugriff“."
+            "value" : "Nur Zugriff auf ausgewählte Fotos (%@) – Reisen werden nur darin gesucht. Voller Zugriff nötig: Einstellungen → Apps → TripAtlas → Fotos → „Voller Zugriff“."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Access to selected photos only (%@) — trips are searched only among them. Full access is needed: Settings → TripAtlas → Photos → “Full Access”."
+            "value" : "Access to selected photos only (%@) — trips are searched only among them. Full access is needed: Settings → Apps → TripAtlas → Photos → “Full Access”."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acceso solo a las fotos seleccionadas (%@): los viajes se buscan solo entre ellas. Se necesita acceso completo: Ajustes → TripAtlas → Fotos → «Acceso completo»."
+            "value" : "Acceso solo a las fotos seleccionadas (%@): los viajes se buscan solo entre ellas. Se necesita acceso total: Ajustes → Apps → TripAtlas → Fotos → «Acceso total»."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accès limité aux photos sélectionnées (%@) : les voyages ne sont cherchés que parmi elles. Un accès complet est nécessaire : Réglages → TripAtlas → Photos → « Accès complet »."
+            "value" : "Accès limité aux photos sélectionnées (%@) : les voyages ne sont cherchés que parmi elles. Un accès complet est nécessaire : Réglages → Apps → TripAtlas → Photos → « Accès complet »."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accesso solo alle foto selezionate (%@): i viaggi vengono cercati solo tra queste. Serve l’accesso completo: Impostazioni → TripAtlas → Foto → «Accesso completo»."
+            "value" : "Accesso solo alle foto selezionate (%@): i viaggi vengono cercati solo tra queste. Serve l’accesso completo: Impostazioni → App → TripAtlas → Foto → «Accesso completo»."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選択した写真のみアクセス可（%@枚）— 旅行はその中からしか探せません。フルアクセスが必要です：設定 → TripAtlas → 写真 → 「フルアクセス」。"
+            "value" : "選択した写真のみアクセス可（%@枚）— 旅行はその中からしか探せません。フルアクセスが必要です：設定 → アプリ → TripAtlas → 写真 → 「フルアクセス」。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "선택한 사진만 접근 가능(%@장) — 그 안에서만 여행을 찾습니다. 전체 접근이 필요합니다: 설정 → TripAtlas → 사진 → ‘전체 접근’."
+            "value" : "선택한 사진만 접근 가능(%@장) — 그 안에서만 여행을 찾습니다. 전체 접근이 필요합니다: 설정 → 앱 → TripAtlas → 사진 → ‘전체 접근’."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acesso só às fotos selecionadas (%@) — as viagens são buscadas só entre elas. É preciso acesso total: Ajustes → TripAtlas → Fotos → “Acesso Total”."
+            "value" : "Acesso só às fotos selecionadas (%@) — as viagens são buscadas só entre elas. É preciso acesso total: Ajustes → Apps → TripAtlas → Fotos → “Acesso Total”."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ только к выбранным фото (%@ шт.) — поездки ищутся только среди них. Нужен полный доступ: Настройки → Путешествия → Фото → «Полный доступ»."
+            "value" : "Доступ только к выбранным фото (%@ шт.) — поездки ищутся только среди них. Нужен полный доступ: Настройки → Приложения → Путешествия → Фото → «Полный доступ»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "只能访问所选照片（%@ 张）——只会在这些照片中查找旅行。需要完全访问：“设置”→ TripAtlas →“照片”→“完全访问”。"
+            "value" : "只能访问所选照片（%@ 张）——只会在这些照片中查找旅行。需要完全访问：“设置”→“App”→ TripAtlas →“照片”→“完全访问”。"
           }
         }
       }
@@ -9326,6 +9326,71 @@
         }
       }
     },
+    "Поддержка" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assistenza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サポート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지원"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suporte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддержка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帮助与支持"
+          }
+        }
+      }
+    },
     "Поделиться" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9734,7 +9799,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los viajes se encuentran por la fecha y el lugar de tus fotos. Si compartes solo algunas, no se encontrarán todos: elige «Permitir acceso completo»."
+            "value" : "Los viajes se encuentran por la fecha y el lugar de tus fotos. Si compartes solo algunas, no se encontrarán todos: elige «Permitir acceso total»."
           }
         },
         "fr" : {
@@ -10102,6 +10167,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在地图上显示"
+          }
+        }
+      }
+    },
+    "Политика конфиденциальности" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutzerklärung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Politique de confidentialité"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informativa sulla privacy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシーポリシー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인정보 처리방침"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de Privacidade"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私政策"
           }
         }
       }

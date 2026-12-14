@@ -47,7 +47,7 @@ struct HomeView: View {
 
                         if !stats.countryCodes.isEmpty { countriesSection }
 
-                        if importer.isDemo { DemoBanner() }
+                        if importer.isDemo && !AppSession.isScreenshotMode { DemoBanner() }
                         if importer.accessLimited { limitedAccessBanner }
 
                         statusSection
@@ -203,6 +203,7 @@ struct HomeView: View {
                             Chip(text: "\(Geo.flag(for: code))  \(Geo.countryName(for: code))")
                         }
                         .buttonStyle(PressableButtonStyle())
+                        .accessibilityIdentifier("home.country.\(code)")
                         .contextMenu {
                             Button(L("Я не был в этой стране"), systemImage: "flag.slash", role: .destructive) {
                                 countryToRemove = code
@@ -233,6 +234,7 @@ struct HomeView: View {
                             .matchedTransitionSource(id: trip.signature, in: transition)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("home.trip")
                     .scrollFade()
                 }
             }
@@ -326,6 +328,7 @@ struct HomeView: View {
             YearRecapBanner(year: year, trips: yearTrips.count, countries: countries)
         }
         .buttonStyle(PressableButtonStyle())
+        .accessibilityIdentifier("home.yearRecap")
     }
 
     private func rescan() async {
@@ -349,16 +352,19 @@ private struct StatsPanel: View {
             }
             .buttonStyle(PressableButtonStyle())
             .matchedTransitionSource(id: "atlas-countries", in: transition)
+            .accessibilityIdentifier("home.countries")
             divider
             NavigationLink(value: AtlasRoute.cities) {
                 item(stats.cityCount, Plural.word(stats.cityCount, .city), tappable: true)
             }
             .buttonStyle(PressableButtonStyle())
             .matchedTransitionSource(id: "atlas-cities", in: transition)
+            .accessibilityIdentifier("home.cities")
             divider
             item(stats.dayCount, L("%@ в пути", Plural.word(stats.dayCount, .day)))
         }
         .padding(.vertical, 18)
+        .padding(.horizontal, 8)   // длинные подписи («Tage unterwegs») не упираются в скругление
         .glass(cornerRadius: 26)
         .shadow(color: .black.opacity(0.08), radius: 20, y: 10)
     }
@@ -376,7 +382,7 @@ private struct StatsPanel: View {
             HStack(spacing: 2) {
                 Text(label)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.7)
                 if tappable {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 8, weight: .bold))
@@ -385,6 +391,7 @@ private struct StatsPanel: View {
             .font(.caption)
             .foregroundStyle(.secondary)
         }
+        .padding(.horizontal, 3)   // и не касаются разделителей
         .frame(maxWidth: .infinity)
         .contentShape(Rectangle())
     }

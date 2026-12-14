@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripAtlas Support — TripAtlas</title>
+<meta name="description" content="TripAtlas finds the trips in your photos on its own. Here are answers to common questions and how to reach us.">
+<link rel="alternate" href="https://geo.agstatus.online/support" hreflang="x-default">
+<style>
+:root { color-scheme: light dark; --ink: #1d1b22; --muted: #6b6775; --bg: #fbf8f6; --card: #ffffff; --line: #ece6e2;
+  --accent: #e8466b; --sunset: linear-gradient(120deg, #ff7a59, #f2496f 45%, #8a4dea); }
+@media (prefers-color-scheme: dark) { :root { --ink: #f3eff5; --muted: #a9a3b3; --bg: #121016; --card: #1c1922; --line: #2b2731; --accent: #ff7a93; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+header { background: var(--sunset); color: #fff; padding: 28px 20px 22px; }
+header .wrap, main { max-width: 760px; margin: 0 auto; }
+.brand { font-weight: 700; letter-spacing: .02em; opacity: .92; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+nav a { color: #fff; text-decoration: none; font-size: 14px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.16); }
+nav a[aria-current="true"] { background: #fff; color: #d23d62; font-weight: 600; }
+main { padding: 8px 20px 56px; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 8px 24px 20px; margin-top: 20px; }
+h1 { font: 700 34px/1.15 ui-serif, "New York", Georgia, serif; margin: 22px 0 6px; }
+h2 { font-size: 20px; margin: 26px 0 6px; }
+p, li { color: var(--ink); }
+.updated { color: var(--muted); font-size: 15px; margin-top: 0; }
+.intro { font-size: 18px; }
+ul { padding-left: 22px; } li { margin: 6px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 14px; text-align: center; padding: 0 20px 40px; }
+.js article { display: none; } .js article.active { display: block; }
+</style>
+<script>
+(function () {
+  var langs = ["en", "ru", "de", "fr", "es", "it", "pt-BR", "ja", "ko", "zh-Hans"];
+  document.documentElement.classList.add('js');
+  function pick() {
+    var asked = new URLSearchParams(location.search).get('lang');
+    if (asked && langs.indexOf(asked) >= 0) return asked;
+    var prefs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length; i++) {
+      var p = String(prefs[i]);
+      if (langs.indexOf(p) >= 0) return p;
+      var base = p.split('-')[0].toLowerCase();
+      if (base === 'zh') return 'zh-Hans';
+      if (base === 'pt') return 'pt-BR';
+      if (langs.indexOf(base) >= 0) return base;
+    }
+    return 'en';
+  }
+  function show(lang) {
+    document.querySelectorAll('article').forEach(function (a) { a.classList.toggle('active', a.dataset.lang === lang); });
+    document.querySelectorAll('nav a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.lang === lang ? 'true' : 'false'); });
+    document.documentElement.lang = lang;
+    var title = document.querySelector('article.active h1');
+    if (title) document.title = title.textContent + ' — TripAtlas';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('nav a').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.lang); history.replaceState(null, '', '?lang=' + a.dataset.lang); });
+    });
+    show(pick());
+  });
+})();
+</script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">TripAtlas</div><nav aria-label="Language"><a href="?lang=en" data-lang="en" lang="en">English</a><a href="?lang=ru" data-lang="ru" lang="ru">Русский</a><a href="?lang=de" data-lang="de" lang="de">Deutsch</a><a href="?lang=fr" data-lang="fr" lang="fr">Français</a><a href="?lang=es" data-lang="es" lang="es">Español</a><a href="?lang=it" data-lang="it" lang="it">Italiano</a><a href="?lang=pt-BR" data-lang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="?lang=ja" data-lang="ja" lang="ja">日本語</a><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=zh-Hans" data-lang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<article lang="en" data-lang="en" class="active">
+<h1>TripAtlas Support</h1>
+<p class="intro">TripAtlas finds the trips in your photos on its own. Here are answers to common questions and how to reach us.</p>
+<h2>Too few trips were found</h2>
+<ul><li>Give full photo access. On iPhone: Settings → Apps → TripAtlas → Photos → Full Access. With access to selected photos only, trips are searched among those photos only.</li><li>Trips are found from geotags. Make sure your camera saves where photos were taken. On iPhone: Settings → Privacy &amp; Security → Location Services → Camera. Photos from messengers and other cameras usually have no location.</li><li>If home was detected wrongly (you moved, or live in two cities), set it yourself. In the app: Settings → Home.</li><li>In the app: Settings → Detection diagnostics shows why fewer trips were found. You can attach the report to your question, but questions on GitHub are public and the report includes your home city — remove anything you don&#x27;t want to share.</li></ul>
+<h2>A city is shown as a dashed circle</h2>
+<p>This is how a city looks while its boundary is loading, if OpenStreetMap has no boundary for it, or if boundaries are turned off. You can refresh boundaries in the app: Settings → Map.</p>
+<h2>Try it without your photos</h2>
+<p>On the first screen, tap “See an example” to open the demo mode with sample trips. Leave it with the button at the bottom of the screen.</p>
+<h2>Privacy</h2>
+<p>Photos are processed on your device only. Details are in the privacy policy: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Contact us</h2>
+<p>Describe your question or the problem on GitHub: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — please include your iPhone model and iOS version. Questions there are public, so don&#x27;t post personal data. We answer there.</p>
+</article>
+<article lang="ru" data-lang="ru">
+<h1>Поддержка TripAtlas</h1>
+<p class="intro">TripAtlas (на iPhone — «Путешествия») сам находит поездки в ваших фото. Здесь — ответы на частые вопросы и как связаться с нами.</p>
+<h2>Нашлось мало поездок</h2>
+<ul><li>Дайте полный доступ к фото. На iPhone: Настройки → Приложения → Путешествия → Фото → «Полный доступ». С доступом к выбранным фото поездки ищутся только среди них.</li><li>Поездки находятся по геометкам. Проверьте, что камера сохраняет место съёмки. На iPhone: Настройки → Конфиденциальность и безопасность → Службы геолокации → Камера. Фото из мессенджеров и с других камер обычно без геометки.</li><li>Если дом определился неверно (переезд, жизнь на два города), укажите его вручную. В приложении: Настройки → Дом.</li><li>В приложении: Настройки → Диагностика распознавания — там видно, почему поездок нашлось меньше. Отчёт можно приложить к вопросу, но вопросы на GitHub видны всем, а в отчёте есть город вашего дома — уберите то, чем не хотите делиться.</li></ul>
+<h2>Город показан пунктирным кругом</h2>
+<p>Так город выглядит, пока граница загружается, если в OpenStreetMap для него нет границы или если границы выключены. Обновить границы можно в приложении: Настройки → Карта.</p>
+<h2>Как посмотреть без своих фото</h2>
+<p>На первом экране нажмите «Посмотреть на примере» — откроется демо-режим с примерами поездок. Выйти из него можно кнопкой внизу экрана.</p>
+<h2>Конфиденциальность</h2>
+<p>Фото обрабатываются только на устройстве. Подробнее — в политике конфиденциальности: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Связаться с нами</h2>
+<p>Опишите вопрос или ошибку на GitHub: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — укажите модель iPhone и версию iOS. Вопросы там публичные, не публикуйте личные данные. Отвечаем там же.</p>
+</article>
+<article lang="de" data-lang="de">
+<h1>TripAtlas-Support</h1>
+<p class="intro">TripAtlas findet die Reisen in deinen Fotos von selbst. Hier bekommst du Antworten auf häufige Fragen und erfährst, wie du uns erreichst.</p>
+<h2>Zu wenige Reisen gefunden</h2>
+<ul><li>Erlaube den vollen Zugriff auf deine Fotos. Auf dem iPhone: Einstellungen → Apps → TripAtlas → Fotos → „Voller Zugriff“. Ist nur der Zugriff auf ausgewählte Fotos erlaubt, werden Reisen nur unter diesen Fotos gesucht.</li><li>Reisen werden anhand von Geotags gefunden. Achte darauf, dass deine Kamera den Aufnahmeort speichert. Auf dem iPhone: Einstellungen → Datenschutz &amp; Sicherheit → Ortungsdienste → Kamera. Fotos aus Messengern und von anderen Kameras haben meist keine Geotags.</li><li>Wurde dein Zuhause falsch erkannt (Umzug, Leben in zwei Städten), lege es selbst fest. In der App: Einstellungen → Zuhause.</li><li>In der App: Einstellungen → Diagnose der Erkennung – dort siehst du, warum weniger Reisen gefunden wurden. Den Bericht kannst du deiner Frage anhängen, aber Fragen auf GitHub sind öffentlich, und im Bericht steht deine Heimatstadt – entferne alles, was du nicht teilen möchtest.</li></ul>
+<h2>Eine Stadt wird als gestrichelter Kreis angezeigt</h2>
+<p>So sieht eine Stadt aus, solange ihre Grenze geladen wird, wenn es in OpenStreetMap keine Grenze für sie gibt oder wenn die Stadtgrenzen ausgeschaltet sind. Die Grenzen kannst du in der App aktualisieren: Einstellungen → Karte.</p>
+<h2>Ohne eigene Fotos ausprobieren</h2>
+<p>Tippe auf dem ersten Bildschirm auf „Beispiel ansehen“ – dann öffnet sich der Demomodus mit Beispielreisen. Beenden kannst du ihn mit der Taste unten auf dem Bildschirm.</p>
+<h2>Datenschutz</h2>
+<p>Fotos werden ausschließlich auf deinem Gerät verarbeitet. Mehr dazu in der Datenschutzerklärung: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Kontakt</h2>
+<p>Beschreibe deine Frage oder das Problem auf GitHub: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> – bitte gib dein iPhone-Modell und deine iOS-Version an. Die Fragen dort sind öffentlich, poste also keine persönlichen Daten. Wir antworten dort.</p>
+</article>
+<article lang="fr" data-lang="fr">
+<h1>Assistance TripAtlas</h1>
+<p class="intro">TripAtlas retrouve tout seul les voyages dans vos photos. Vous trouverez ici les réponses aux questions fréquentes et les moyens de nous contacter.</p>
+<h2>Trop peu de voyages trouvés</h2>
+<ul><li>Accordez l’accès complet aux photos. Sur l’iPhone : Réglages → Apps → TripAtlas → Photos → « Accès complet ». Avec un accès limité aux photos sélectionnées, les voyages ne sont cherchés que parmi elles.</li><li>Les voyages sont détectés grâce à la géolocalisation des photos. Vérifiez que l’appareil photo enregistre le lieu de prise de vue. Sur l’iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Appareil photo. Les photos reçues via des messageries ou prises avec d’autres appareils n’ont généralement pas de géolocalisation.</li><li>Si le domicile a été mal détecté (déménagement, vie entre deux villes), définissez-le vous-même. Dans l’app : Réglages → Domicile.</li><li>Dans l’app : Réglages → Diagnostic de détection — vous y verrez pourquoi moins de voyages ont été trouvés. Le rapport peut être joint à votre question, mais les questions posées sur GitHub sont publiques et le rapport contient votre ville de domicile — retirez tout ce que vous ne souhaitez pas partager.</li></ul>
+<h2>Une ville s’affiche en cercle pointillé</h2>
+<p>C’est ainsi qu’une ville apparaît pendant le chargement de sa limite, si OpenStreetMap n’a pas de limite pour elle ou si les limites sont désactivées. Vous pouvez actualiser les limites dans l’app : Réglages → Carte.</p>
+<h2>Essayer sans vos photos</h2>
+<p>Sur le premier écran, touchez « Voir un exemple » pour ouvrir le mode démo avec des exemples de voyages. Pour en sortir, touchez le bouton en bas de l’écran.</p>
+<h2>Confidentialité</h2>
+<p>Les photos sont traitées uniquement sur votre appareil. Pour en savoir plus, consultez la politique de confidentialité : <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Nous contacter</h2>
+<p>Posez votre question ou décrivez le problème sur GitHub : <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — en précisant le modèle de votre iPhone et la version d’iOS. Les questions y sont publiques : ne partagez donc pas de données personnelles. Nous y répondons directement.</p>
+</article>
+<article lang="es" data-lang="es">
+<h1>Soporte de TripAtlas</h1>
+<p class="intro">TripAtlas encuentra por sí solo los viajes en tus fotos. Aquí tienes respuestas a las preguntas frecuentes y cómo ponerte en contacto con nosotros.</p>
+<h2>La app encuentra pocos viajes</h2>
+<ul><li>Da acceso total a tus fotos. En el iPhone: Ajustes → Apps → TripAtlas → Fotos → «Acceso total». Si solo das acceso a algunas fotos seleccionadas, los viajes se buscan únicamente entre ellas.</li><li>Los viajes se detectan gracias a la ubicación guardada en las fotos. Comprueba que la cámara guarda dónde se toma cada foto. En el iPhone: Ajustes → Privacidad y seguridad → Localización → Cámara. Las fotos de apps de mensajería y de otras cámaras no suelen tener ubicación.</li><li>Si la app detecta mal tu casa (por una mudanza o porque vives entre dos ciudades), indícala manualmente. En la app: Ajustes → Casa.</li><li>En la app: Ajustes → Diagnóstico de detección. Ahí verás por qué se encontraron menos viajes. Puedes adjuntar el informe a tu consulta, pero las consultas en GitHub son públicas y el informe incluye tu ciudad «de casa»: quita lo que no quieras compartir.</li></ul>
+<h2>Una ciudad aparece como un círculo discontinuo</h2>
+<p>Así se muestra una ciudad mientras se carga su límite, si OpenStreetMap no tiene un límite para ella o si los límites están desactivados. Puedes actualizar los límites en la app: Ajustes → Mapa.</p>
+<h2>Prueba la app sin tus fotos</h2>
+<p>En la primera pantalla, toca «Ver un ejemplo» para abrir el modo demo con viajes de muestra. Para salir, toca el botón de la parte inferior de la pantalla.</p>
+<h2>Privacidad</h2>
+<p>Las fotos se procesan solo en tu dispositivo. Más detalles en la política de privacidad: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Contacto</h2>
+<p>Describe tu pregunta o el problema en GitHub: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — indica el modelo de tu iPhone y la versión de iOS. Las preguntas en GitHub son públicas, así que no publiques datos personales. Te respondemos allí mismo.</p>
+</article>
+<article lang="it" data-lang="it">
+<h1>Assistenza TripAtlas</h1>
+<p class="intro">TripAtlas trova da solo i viaggi nelle tue foto. Ecco le risposte alle domande più frequenti e come contattarci.</p>
+<h2>L’app ha trovato pochi viaggi</h2>
+<ul><li>Consenti l’accesso completo alle foto. Su iPhone: Impostazioni → App → TripAtlas → Foto → «Accesso completo». Con l’accesso solo alle foto selezionate, i viaggi vengono cercati solo tra queste.</li><li>I viaggi vengono trovati in base alla posizione delle foto. Assicurati che la fotocamera salvi il luogo di scatto. Su iPhone: Impostazioni → Privacy e sicurezza → Localizzazione → Fotocamera. Le foto ricevute tramite app di messaggistica o scattate con altre fotocamere di solito non hanno la posizione.</li><li>Se la casa è stata rilevata in modo errato (trasloco, vita tra due città), impostala manualmente. Nell’app: Impostazioni → Casa.</li><li>Nell’app: Impostazioni → Diagnostica del rilevamento. Lì vedi perché sono stati trovati meno viaggi. Puoi allegare il rapporto alla tua domanda, ma le domande su GitHub sono pubbliche e nel rapporto c’è la tua città «di casa» — rimuovi ciò che non vuoi condividere.</li></ul>
+<h2>Una città appare come un cerchio tratteggiato</h2>
+<p>Una città ha questo aspetto mentre il suo confine è in caricamento, se in OpenStreetMap non esiste un confine per quella città oppure se i confini sono disattivati. Puoi aggiornare i confini nell’app: Impostazioni → Mappa.</p>
+<h2>Provare l’app senza le tue foto</h2>
+<p>Nella prima schermata tocca «Vedi un esempio»: si aprirà la modalità demo con alcuni viaggi di esempio. Per uscire, usa il pulsante in fondo allo schermo.</p>
+<h2>Privacy</h2>
+<p>Le foto vengono elaborate solo sul tuo dispositivo. Tutti i dettagli sono nell’informativa sulla privacy: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Contattaci</h2>
+<p>Descrivi la tua domanda o il problema su GitHub: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — indica il modello del tuo iPhone e la versione di iOS. Le domande su GitHub sono pubbliche, quindi non inserire dati personali. Rispondiamo direttamente lì.</p>
+</article>
+<article lang="pt-BR" data-lang="pt-BR">
+<h1>Suporte do TripAtlas</h1>
+<p class="intro">O TripAtlas encontra sozinho as viagens nas suas fotos. Aqui estão as respostas para as dúvidas mais comuns e como falar com a gente.</p>
+<h2>Foram encontradas poucas viagens</h2>
+<ul><li>Dê acesso total às fotos. No iPhone: Ajustes → Apps → TripAtlas → Fotos → “Acesso Total”. Com acesso só às fotos selecionadas, as viagens são buscadas apenas entre elas.</li><li>As viagens são encontradas pela localização salva nas fotos. Confira se a câmera registra onde cada foto foi tirada. No iPhone: Ajustes → Privacidade e Segurança → Serviços de Localização → Câmera. Fotos de apps de mensagem e de outras câmeras geralmente não têm localização.</li><li>Se a casa foi detectada incorretamente (você se mudou ou mora em duas cidades), defina-a manualmente. No app: Ajustes → Casa.</li><li>No app: Ajustes → Diagnóstico de detecção — ali dá para ver por que foram encontradas menos viagens. Você pode anexar o relatório à sua pergunta, mas as perguntas no GitHub são públicas e o relatório inclui a cidade onde fica a sua casa — remova o que você não quiser compartilhar.</li></ul>
+<h2>A cidade aparece como um círculo tracejado</h2>
+<p>É assim que a cidade é exibida enquanto o limite carrega, quando o OpenStreetMap não tem o limite dela ou quando os limites estão desativados. Você pode atualizar os limites no app: Ajustes → Mapa.</p>
+<h2>Como experimentar sem as suas fotos</h2>
+<p>Na primeira tela, toque em “Ver um exemplo” para abrir o modo demo com viagens de exemplo. Para sair, toque no botão na parte de baixo da tela.</p>
+<h2>Privacidade</h2>
+<p>As fotos são processadas apenas no seu aparelho. Saiba mais na Política de Privacidade: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>Fale conosco</h2>
+<p>Descreva sua dúvida ou o problema no GitHub: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — informe o modelo do seu iPhone e a versão do iOS. As perguntas no GitHub são públicas, então não publique dados pessoais. Respondemos por lá mesmo.</p>
+</article>
+<article lang="ja" data-lang="ja">
+<h1>TripAtlas サポート</h1>
+<p class="intro">TripAtlasは、写真から旅行を自動で見つけるアプリです。よくある質問への回答と、お問い合わせの方法をご案内します。</p>
+<h2>旅行が少ししか見つからない</h2>
+<ul><li>写真へのフルアクセスを許可してください。iPhoneの「設定 → アプリ → TripAtlas → 写真」で「フルアクセス」を選びます。選択した写真へのアクセスのみを許可している場合、旅行はその写真の中からしか探せません。</li><li>旅行は写真の位置情報（ジオタグ）をもとに見つけます。カメラが撮影場所を記録するようになっているか、iPhoneの「設定 → プライバシーとセキュリティ → 位置情報サービス → カメラ」で確認してください。メッセージアプリから保存した写真や、ほかのカメラで撮った写真には、通常、位置情報が付いていません。</li><li>自宅が正しく判定されなかった場合（引っ越しや二拠点生活など）は、アプリの「設定 → 自宅」から手動で設定してください。</li><li>アプリの「設定 → 検出の診断」では、見つかった旅行が少ない理由を確認できます。そのレポートはお問い合わせの際に添付できますが、GitHubに投稿された質問は公開されており、レポートには自宅の都市名も含まれます。共有したくない情報は削除してください。</li></ul>
+<h2>都市が点線の円で表示される</h2>
+<p>境界の読み込み中や、OpenStreetMapにその都市の境界がない場合、または境界をオフにしている場合、都市はこのように表示されます。境界は、アプリの「設定 → マップ」で更新できます。</p>
+<h2>自分の写真を使わずに試すには</h2>
+<p>最初の画面で「サンプルを見る」をタップすると、サンプルの旅行が入ったデモモードが開きます。デモモードは、画面下部のボタンで終了できます。</p>
+<h2>プライバシー</h2>
+<p>写真は端末内でのみ処理されます。詳しくはプライバシーポリシーをご覧ください：<a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>お問い合わせ</h2>
+<p>ご質問や不具合の内容は、GitHubにお寄せください：<a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — その際、ご利用のiPhoneの機種とiOSのバージョンもあわせてお知らせください。投稿された質問は公開されるため、個人情報は書き込まないでください。回答もGitHub上で行います。</p>
+</article>
+<article lang="ko" data-lang="ko">
+<h1>TripAtlas 지원</h1>
+<p class="intro">TripAtlas는 사진 속 여행을 스스로 찾아냅니다. 여기에서 자주 묻는 질문에 대한 답변과 문의 방법을 확인할 수 있습니다.</p>
+<h2>찾은 여행이 너무 적은 경우</h2>
+<ul><li>사진에 대한 전체 접근을 허용하세요. iPhone에서: 설정 → 앱 → TripAtlas → 사진 → ‘전체 접근’. 선택한 사진에만 접근을 허용하면 그 사진들 안에서만 여행을 찾습니다.</li><li>여행은 사진의 위치 정보로 찾습니다. 카메라가 촬영 위치를 저장하는지 확인하세요. iPhone에서: 설정 → 개인정보 보호 및 보안 → 위치 서비스 → 카메라. 메신저로 받은 사진이나 다른 카메라로 찍은 사진에는 보통 위치 정보가 없습니다.</li><li>집이 잘못 인식되었다면(이사했거나 두 도시를 오가며 생활하는 경우) 직접 지정하세요. 앱에서: 설정 → 집.</li><li>앱에서: 설정 → 인식 진단. 여기서 찾은 여행이 적은 이유를 확인할 수 있습니다. 문의할 때 보고서를 첨부할 수도 있지만, GitHub에 남긴 질문은 누구나 볼 수 있고 보고서에는 집이 있는 도시가 들어 있습니다. 공유하고 싶지 않은 내용은 지워 주세요.</li></ul>
+<h2>도시가 점선 원으로 표시되는 경우</h2>
+<p>경계를 불러오는 중이거나, OpenStreetMap에 해당 도시의 경계가 없거나, 경계 표시가 꺼져 있으면 도시가 이렇게 보입니다. 경계는 앱에서 새로 고칠 수 있습니다: 설정 → 지도.</p>
+<h2>내 사진 없이 둘러보기</h2>
+<p>첫 화면에서 ‘예시 보기’를 탭하면 예시 여행이 담긴 데모 모드가 열립니다. 데모 모드는 화면 아래쪽 버튼으로 나갈 수 있습니다.</p>
+<h2>개인정보 보호</h2>
+<p>사진은 기기에서만 처리됩니다. 자세한 내용은 개인정보 처리방침에서 확인하세요: <a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>문의하기</h2>
+<p>질문이나 문제를 GitHub에 남겨 주세요: <a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> — iPhone 모델과 iOS 버전도 함께 적어 주세요. GitHub에 남긴 질문은 누구나 볼 수 있으니 개인정보는 올리지 마세요. 답변도 그곳에서 드립니다.</p>
+</article>
+<article lang="zh-Hans" data-lang="zh-Hans">
+<h1>TripAtlas 帮助与支持</h1>
+<p class="intro">TripAtlas 会自动从你的照片中找出旅行。这里有常见问题的解答，以及联系我们的方式。</p>
+<h2>找到的旅行太少</h2>
+<ul><li>请允许完全访问照片。在 iPhone 上：设置 → App → TripAtlas → 照片 → 完全访问。如果只允许访问所选照片，就只会在这些照片中查找旅行。</li><li>旅行是根据照片的位置信息找出的。请确认相机会记录拍摄地点。在 iPhone 上：设置 → 隐私与安全性 → 定位服务 → 相机。来自聊天软件和其他相机的照片通常没有位置信息。</li><li>如果家的位置识别有误（例如搬家、两地生活），可以手动设置。在应用中：设置 → 家。</li><li>在应用中：设置 → 识别诊断——这里会显示找到的旅行偏少的原因。你可以把报告附在提问中，但 GitHub 上的提问所有人都能看到，而且报告中有你家所在的城市——请删去你不想分享的内容。</li></ul>
+<h2>城市显示为虚线圆圈</h2>
+<p>城市边界还在加载、OpenStreetMap 中没有这座城市的边界，或者边界显示已关闭时，城市就会显示为虚线圆圈。可以在应用中更新边界：设置 → 地图。</p>
+<h2>不用自己的照片也能体验</h2>
+<p>在第一个界面点按“查看示例”，即可进入带有示例旅行的演示模式。要退出，点按屏幕底部的按钮就行。</p>
+<h2>隐私</h2>
+<p>照片只在你的设备上处理。详情请见隐私政策：<a href="https://geo.agstatus.online/privacy">https://geo.agstatus.online/privacy</a></p>
+<h2>联系我们</h2>
+<p>请在 GitHub 上描述你的问题或遇到的错误：<a href="https://github.com/KardanovIR/TripAtlas/issues">https://github.com/KardanovIR/TripAtlas/issues</a> ——请注明你的 iPhone 机型和 iOS 版本。GitHub 上的提问是公开的，请不要发布个人信息。我们会在那里回复。</p>
+</article>
+</main>
+<footer>TripAtlas · <a href="/privacy">Privacy</a> · <a href="/support">Support</a></footer>
+</body>
+</html>
