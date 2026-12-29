@@ -103,6 +103,10 @@ final class FlyoverModel {
             self?.state = .preparing(fraction)
         }
         guard !Task.isCancelled else { return }
+        guard let assets else {
+            state = .failed(L("Не удалось загрузить карту. Проверьте подключение к интернету."))
+            return
+        }
 
         let renderer = FlyoverRenderer(script: script, assets: assets,
                                        info: FlyoverPreparation.info(for: subject), showPhotos: showPhotos,

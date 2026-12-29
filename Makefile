@@ -1,4 +1,4 @@
-.PHONY: setup project open test clean agent
+.PHONY: setup project open test clean agent screenshots
 
 # Симулятор для тестов: make test SIM="iPhone 16 Pro"
 SIM ?= iPhone 17
@@ -25,6 +25,10 @@ open:
 test: project
 	xcodebuild test -project TripAtlas.xcodeproj -scheme TripAtlas \
 		-destination 'platform=iOS Simulator,name=$(SIM)'
+
+# Снимки экранов для App Store на всех языках: make screenshots (6,3″; SIZE=6.9 — 6,9″; LANGS="ru en" — часть языков).
+screenshots: project
+	@SIZE=$(or $(SIZE),6.3) bash Scripts/store-screenshots.sh $(LANGS)
 
 clean:
 	rm -rf TripAtlas.xcodeproj DerivedData build

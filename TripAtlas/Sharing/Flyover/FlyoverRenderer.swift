@@ -110,8 +110,8 @@ final class FlyoverRenderer: @unchecked Sendable {
         }
     }
 
-    /// Обзор виден всегда; детальный снимок проявляется, когда камера приблизилась
-    /// и кадр целиком внутри него.
+    /// Нижняя карта видна всегда; остальные проявляются, когда камера приблизилась
+    /// и кадр целиком внутри них.
     private func layerAlpha(_ index: Int, view: CGRect) -> Double {
         guard index > 0 else { return 1 }
         let rect = assets.layers[index].rect

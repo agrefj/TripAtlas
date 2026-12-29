@@ -122,7 +122,17 @@ enum DemoData {
 final class AppSession {
     private static let onboardingKey = "onboardingDone"
 
-    var isDemo = false
+    /// Снимки для App Store: UI-тест TripAtlasScreenshots запускает отладочную сборку с `-UIScreenshots` —
+    /// сразу демо-режим, без плашек «Это пример» и «Демо-режим». В релизной сборке всегда `false`.
+    static let isScreenshotMode: Bool = {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-UIScreenshots")
+        #else
+        false
+        #endif
+    }()
+
+    var isDemo = AppSession.isScreenshotMode
     private(set) var onboardingDone = UserDefaults.standard.bool(forKey: AppSession.onboardingKey)
 
     /// Экран приветствия нужен, пока пользователь его не прошёл и не смотрит демо.

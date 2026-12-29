@@ -29,6 +29,9 @@ sudo tee /etc/cloudflared/config.yml >/dev/null <<EOF
 tunnel: $TID
 credentials-file: /etc/cloudflared/$TID.json
 no-autoupdate: true
+# Only fatal errors: at the default level cloudflared logs a failed or cancelled request with its full
+# address, which for /reverse includes the coordinates (the privacy policy promises none are stored).
+loglevel: fatal
 ingress:
   - hostname: $HOST
     service: http://127.0.0.1:8088

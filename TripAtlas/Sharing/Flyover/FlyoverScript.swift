@@ -128,6 +128,8 @@ struct FlyoverScript {
     let flyDurations: [Double]
     let stayDurations: [Double]
     private let flyStarts: [Double]
+    /// Камеры остановок. Границы бывают на тысячи точек, а камера нужна в каждом кадре — считаем один раз.
+    private let cameras: [FlyCamera]
 
     static let fps = 30
     static let maxCities = 6
@@ -136,6 +138,7 @@ struct FlyoverScript {
 
     init(cities: [FlyoverCity], pace: FlyoverPace) {
         self.cities = cities
+        cameras = cities.map(\.camera)
         overview = Self.overview(for: cities)
 
         let visits = cities.filter { !$0.isHome }.count
@@ -203,9 +206,15 @@ struct FlyoverScript {
         }
     }
 
+    /// Всё, что попадает в кадр за ролик. На перелётах камера отдаляется сильнее, чем на обзоре,
+    /// особенно с севера на юг: нижняя карта должна закрывать весь этот прямоугольник.
+    var visibleRect: CGRect {
+        (0...frameCount).reduce(CGRect.null) { $0.union(camera(at: Double($1) / Double(Self.fps)).rect) }
+    }
+
     /// Камера над городом с медленным «наездом» (дома — без него: это пересадка).
     func cityCamera(_ i: Int, t: Double) -> FlyCamera {
-        var camera = cities[i].camera
+        var camera = cameras[i]
         if !cities[i].isHome { camera.width *= 1 - 0.1 * t }
         return camera
     }

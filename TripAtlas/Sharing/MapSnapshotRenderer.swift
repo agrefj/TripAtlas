@@ -17,12 +17,14 @@ enum MapSnapshotRenderer {
                        scale: CGFloat = ShareConfig.renderScale) async -> UIImage? {
         guard !zones.isEmpty else { return nil }
 
+        let screenScale = await UIScreen.main.scale
         let options = MKMapSnapshotter.Options()
         options.region = region(for: zones, aspect: size.width / size.height)
         options.size = size
         options.traitCollection = UITraitCollection { traits in
             traits.userInterfaceStyle = dark ? .dark : .light
-            traits.displayScale = scale
+            // Масштаб больше экранного MapKit не принимает, и на iPhone с экраном ×2 карточка оставалась без карты.
+            traits.displayScale = min(scale, screenScale)
         }
         let configuration = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
         configuration.pointOfInterestFilter = .excludingAll

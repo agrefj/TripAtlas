@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — TripAtlas</title>
+<meta name="description" content="TripAtlas finds the trips in your photo library. We wrote this policy plainly: what the app does with data and what leaves your phone.">
+<link rel="alternate" href="https://geo.agstatus.online/privacy" hreflang="x-default">
+<style>
+:root { color-scheme: light dark; --ink: #1d1b22; --muted: #6b6775; --bg: #fbf8f6; --card: #ffffff; --line: #ece6e2;
+  --accent: #e8466b; --sunset: linear-gradient(120deg, #ff7a59, #f2496f 45%, #8a4dea); }
+@media (prefers-color-scheme: dark) { :root { --ink: #f3eff5; --muted: #a9a3b3; --bg: #121016; --card: #1c1922; --line: #2b2731; --accent: #ff7a93; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+header { background: var(--sunset); color: #fff; padding: 28px 20px 22px; }
+header .wrap, main { max-width: 760px; margin: 0 auto; }
+.brand { font-weight: 700; letter-spacing: .02em; opacity: .92; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+nav a { color: #fff; text-decoration: none; font-size: 14px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.16); }
+nav a[aria-current="true"] { background: #fff; color: #d23d62; font-weight: 600; }
+main { padding: 8px 20px 56px; }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 8px 24px 20px; margin-top: 20px; }
+h1 { font: 700 34px/1.15 ui-serif, "New York", Georgia, serif; margin: 22px 0 6px; }
+h2 { font-size: 20px; margin: 26px 0 6px; }
+p, li { color: var(--ink); }
+.updated { color: var(--muted); font-size: 15px; margin-top: 0; }
+.intro { font-size: 18px; }
+ul { padding-left: 22px; } li { margin: 6px 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+footer { color: var(--muted); font-size: 14px; text-align: center; padding: 0 20px 40px; }
+.js article { display: none; } .js article.active { display: block; }
+</style>
+<script>
+(function () {
+  var langs = ["en", "ru", "de", "fr", "es", "it", "pt-BR", "ja", "ko", "zh-Hans"];
+  document.documentElement.classList.add('js');
+  function pick() {
+    var asked = new URLSearchParams(location.search).get('lang');
+    if (asked && langs.indexOf(asked) >= 0) return asked;
+    var prefs = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < prefs.length; i++) {
+      var p = String(prefs[i]);
+      if (langs.indexOf(p) >= 0) return p;
+      var base = p.split('-')[0].toLowerCase();
+      if (base === 'zh') return 'zh-Hans';
+      if (base === 'pt') return 'pt-BR';
+      if (langs.indexOf(base) >= 0) return base;
+    }
+    return 'en';
+  }
+  function show(lang) {
+    document.querySelectorAll('article').forEach(function (a) { a.classList.toggle('active', a.dataset.lang === lang); });
+    document.querySelectorAll('nav a').forEach(function (a) { a.setAttribute('aria-current', a.dataset.lang === lang ? 'true' : 'false'); });
+    document.documentElement.lang = lang;
+    var title = document.querySelector('article.active h1');
+    if (title) document.title = title.textContent + ' — TripAtlas';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('nav a').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); show(a.dataset.lang); history.replaceState(null, '', '?lang=' + a.dataset.lang); });
+    });
+    show(pick());
+  });
+})();
+</script>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">TripAtlas</div><nav aria-label="Language"><a href="?lang=en" data-lang="en" lang="en">English</a><a href="?lang=ru" data-lang="ru" lang="ru">Русский</a><a href="?lang=de" data-lang="de" lang="de">Deutsch</a><a href="?lang=fr" data-lang="fr" lang="fr">Français</a><a href="?lang=es" data-lang="es" lang="es">Español</a><a href="?lang=it" data-lang="it" lang="it">Italiano</a><a href="?lang=pt-BR" data-lang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="?lang=ja" data-lang="ja" lang="ja">日本語</a><a href="?lang=ko" data-lang="ko" lang="ko">한국어</a><a href="?lang=zh-Hans" data-lang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<article lang="en" data-lang="en" class="active">
+<h1>Privacy Policy</h1>
+<p class="updated">Updated December 13, 2026</p>
+<p class="intro">TripAtlas finds the trips in your photo library. We wrote this policy plainly: what the app does with data and what leaves your phone.</p>
+<h2>Your photos stay on your phone</h2>
+<p>The app reads when and where your photos were taken to find your trips. The photos themselves and their previews are never uploaded: finding trips, picking the best shots, spotting receipts and screenshots, cards and videos are all done on your device. Of your photos&#x27; details, only coordinates go online — exactly the ones described below.</p>
+<h2>What goes online</h2>
+<p>To name places and show city boundaries, the app sends only coordinates (and, if you search for your home yourself, the text you type) — no photos, no name and no device or account identifiers.</p>
+<ul><li>Apple — to name places (iOS geocoding): the coordinates of a few places where photos were taken on each trip (at least 10 km apart), the coordinates of your home, and the text you type when you search for your home yourself. Maps are loaded from Apple Maps. Apple handles these requests under its privacy policy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>The TripAtlas server (geo.agstatus.online) — to show city boundaries from OpenStreetMap data: the average point of your photos in each city. The server answers the request and keeps nothing: its log records only technical details — the time, the request path, the response code and size, with no coordinates and no IP addresses. Requests to the server pass through Cloudflare, which processes them as a network provider: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>What the app does not have</h2>
+<ul><li>Sign-up or accounts.</li><li>Ads, analytics or tracking; third-party SDKs that collect data.</li><li>Sharing or selling data to anyone.</li></ul>
+<h2>What is stored on your phone</h2>
+<p>The trips found, your settings and downloaded city boundaries are stored only on your device and are deleted together with the app. Cards and videos are saved to Photos or shared with others only when you choose to.</p>
+<h2>Crash reports</h2>
+<p>If you allowed your iPhone to share analytics with app developers, Apple may send us anonymous crash reports. You control this in iOS: Settings → Privacy &amp; Security → Analytics &amp; Improvements.</p>
+<h2>When you write to us</h2>
+<p>Questions on GitHub are public: anyone can read them. A diagnostics report, if you attach one, contains your home cities, your device model and the dates of your photos — remove anything you don&#x27;t want to share. We use such messages only to answer you and fix the problem.</p>
+<h2>Children</h2>
+<p>The app does not collect personal data, including children&#x27;s data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will appear on this page with a new date.</p>
+<h2>Contact us</h2>
+<p>Ask privacy questions on the support page: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="ru" data-lang="ru">
+<h1>Политика конфиденциальности</h1>
+<p class="updated">Обновлено 13 декабря 2026 года</p>
+<p class="intro">TripAtlas (на iPhone — «Путешествия») находит поездки в вашей медиатеке. Мы написали эту политику просто: что приложение делает с данными и что уходит с телефона.</p>
+<h2>Фото остаются на телефоне</h2>
+<p>Приложение читает дату и место съёмки ваших фото, чтобы найти поездки. Сами фото и их превью никуда не загружаются: поиск поездок, отбор лучших кадров, распознавание чеков и скриншотов, карточки и видео создаются на вашем устройстве. Из сведений о фото в сеть уходят только координаты — те, что описаны ниже.</p>
+<h2>Что уходит в сеть</h2>
+<p>Чтобы назвать места и показать границы городов, приложение отправляет только координаты (а если вы сами ищете дом — ещё и текст поиска) — без фото, без вашего имени и без идентификаторов устройства или аккаунта.</p>
+<ul><li>Apple — чтобы определить названия мест (геокодирование iOS): координаты нескольких мест съёмки в каждой поездке (не ближе 10 км друг к другу), координаты вашего дома и текст, который вы вводите, когда ищете дом вручную. Карты загружаются из Apple Maps. Эти запросы обрабатывает Apple по своей политике конфиденциальности: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>Сервер TripAtlas (geo.agstatus.online) — чтобы показать границу города по данным OpenStreetMap: средняя точка ваших фото в каждом городе. Сервер отвечает на запрос и ничего не сохраняет: в его журнал попадают только технические сведения — время, путь запроса, код и размер ответа, без координат и без IP-адресов. Запросы к серверу проходят через Cloudflare, который обрабатывает их как сетевой провайдер: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>Чего в приложении нет</h2>
+<ul><li>Регистрации и аккаунтов.</li><li>Рекламы, аналитики и трекинга; сторонних SDK, которые собирают данные.</li><li>Передачи или продажи данных кому-либо.</li></ul>
+<h2>Что хранится на телефоне</h2>
+<p>Найденные поездки, настройки и скачанные границы городов хранятся только на вашем устройстве и удаляются вместе с приложением. Карточки и видео сохраняются в «Фото» или отправляются другим только тогда, когда вы сами это выбираете.</p>
+<h2>Отчёты о сбоях</h2>
+<p>Если вы разрешили на iPhone делиться аналитикой с разработчиками, Apple может передать нам обезличенные отчёты о сбоях. Это настраивается в iOS: Настройки → Конфиденциальность и безопасность → Аналитика и улучшения.</p>
+<h2>Когда вы пишете нам</h2>
+<p>Вопросы на GitHub публичные: их видят все. Отчёт диагностики, если вы его прикладываете, содержит города вашего дома, модель устройства и даты снимков — уберите из него то, чем не хотите делиться. Мы используем такие сообщения только чтобы ответить и исправить ошибку.</p>
+<h2>Дети</h2>
+<p>Приложение не собирает персональные данные, в том числе данные детей.</p>
+<h2>Изменения</h2>
+<p>Если политика изменится, новая версия появится на этой странице с новой датой.</p>
+<h2>Связаться с нами</h2>
+<p>Вопросы о конфиденциальности задавайте на странице поддержки: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="de" data-lang="de">
+<h1>Datenschutzerklärung</h1>
+<p class="updated">Stand: 13. Dezember 2026</p>
+<p class="intro">TripAtlas findet die Reisen in deiner Mediathek. Wir haben diese Datenschutzerklärung bewusst einfach formuliert: was die App mit Daten macht und was dein iPhone verlässt.</p>
+<h2>Deine Fotos bleiben auf deinem iPhone</h2>
+<p>Um deine Reisen zu finden, liest die App, wann und wo deine Fotos aufgenommen wurden. Die Fotos selbst und ihre Vorschaubilder werden nie hochgeladen: Reisesuche, Auswahl der besten Bilder, Erkennung von Belegen und Bildschirmfotos sowie das Erstellen von Story-Karten und Videos – all das geschieht auf deinem Gerät. Von den Angaben zu deinen Fotos gehen nur Koordinaten online – genau die, die unten beschrieben sind.</p>
+<h2>Was übertragen wird</h2>
+<p>Um Ortsnamen zu ermitteln und Stadtgrenzen anzuzeigen, sendet die App nur Koordinaten (und, wenn du dein Zuhause selbst suchst, den eingegebenen Text) – ohne Fotos, ohne deinen Namen und ohne Geräte- oder Kontokennungen.</p>
+<ul><li>An Apple – für Ortsnamen (Geokodierung von iOS): die Koordinaten einiger Aufnahmeorte pro Reise (mindestens 10 km voneinander entfernt), die Koordinaten deines Zuhauses und der Text, den du eingibst, wenn du manuell nach deinem Zuhause suchst. Das Kartenmaterial wird von Apple Karten geladen. Apple verarbeitet diese Anfragen gemäß seiner Datenschutzrichtlinie: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>An den TripAtlas-Server (geo.agstatus.online) – für Stadtgrenzen auf Basis von OpenStreetMap-Daten: der Mittelpunkt deiner Fotos in jeder Stadt. Der Server beantwortet die Anfrage und speichert nichts: In sein Protokoll gelangen nur technische Angaben – Zeitpunkt, Anfragepfad, Antwortcode und -größe, ohne Koordinaten und ohne IP-Adressen. Anfragen an den Server laufen über Cloudflare, das sie als Netzwerkdienstleister verarbeitet: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>Was es in der App nicht gibt</h2>
+<ul><li>Registrierung und Benutzerkonten.</li><li>Werbung, Analyse und Tracking; SDKs von Drittanbietern, die Daten sammeln.</li><li>Weitergabe oder Verkauf von Daten an Dritte.</li></ul>
+<h2>Was auf deinem iPhone gespeichert wird</h2>
+<p>Gefundene Reisen, deine Einstellungen und heruntergeladene Stadtgrenzen werden nur auf deinem Gerät gespeichert und zusammen mit der App gelöscht. Story-Karten und Videos werden nur dann in „Fotos“ gesichert oder mit anderen geteilt, wenn du dich selbst dafür entscheidest.</p>
+<h2>Absturzberichte</h2>
+<p>Wenn du auf deinem iPhone erlaubt hast, Analysedaten mit App-Entwicklern zu teilen, kann Apple uns anonymisierte Absturzberichte übermitteln. Das legst du in iOS fest: Einstellungen → Datenschutz &amp; Sicherheit → Analyse &amp; Verbesserungen.</p>
+<h2>Wenn du uns schreibst</h2>
+<p>Fragen auf GitHub sind öffentlich: Jeder kann sie lesen. Hängst du einen Diagnosebericht an, enthält er deine Heimatstädte, dein Gerätemodell und Datumsangaben zu deinen Fotos – entferne daraus alles, was du nicht teilen möchtest. Wir nutzen solche Nachrichten nur, um dir zu antworten und das Problem zu beheben.</p>
+<h2>Kinder</h2>
+<p>Die App erhebt keine personenbezogenen Daten – auch nicht von Kindern.</p>
+<h2>Änderungen</h2>
+<p>Ändert sich diese Datenschutzerklärung, erscheint die neue Fassung auf dieser Seite – mit neuem Datum.</p>
+<h2>Kontakt</h2>
+<p>Fragen zum Datenschutz kannst du auf der Support-Seite stellen: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="fr" data-lang="fr">
+<h1>Politique de confidentialité</h1>
+<p class="updated">Mis à jour le 13 décembre 2026</p>
+<p class="intro">TripAtlas retrouve les voyages dans votre photothèque. Nous avons rédigé cette politique en termes simples : ce que l’app fait des données et ce qui quitte votre téléphone.</p>
+<h2>Vos photos restent sur votre téléphone</h2>
+<p>L’app lit la date et le lieu de prise de vue de vos photos pour retrouver vos voyages. Les photos elles-mêmes et leurs aperçus ne sont envoyés nulle part : recherche des voyages, choix des meilleures photos, détection des reçus et des captures d’écran, création des cartes et des vidéos, tout se fait sur votre appareil. Parmi les informations sur vos photos, seules des coordonnées quittent l’appareil — exactement celles décrites ci-dessous.</p>
+<h2>Ce qui est envoyé sur Internet</h2>
+<p>Pour afficher le nom des lieux et les limites des villes, l’app n’envoie que des coordonnées (et, si vous cherchez vous-même votre domicile, le texte saisi) — sans photo, sans votre nom et sans aucun identifiant d’appareil ou de compte.</p>
+<ul><li>Apple — pour déterminer le nom des lieux (géocodage d’iOS) : les coordonnées de quelques lieux de prise de vue pour chaque voyage (distants d’au moins 10 km les uns des autres), les coordonnées de votre domicile et le texte que vous saisissez lorsque vous recherchez vous-même votre domicile. Les cartes sont chargées depuis Plans d’Apple. Apple traite ces requêtes conformément à sa politique de confidentialité : <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>Le serveur TripAtlas (geo.agstatus.online) — pour afficher les limites des villes à partir des données d’OpenStreetMap : le point moyen de vos photos dans chaque ville. Le serveur répond à la requête sans rien conserver : son journal n’enregistre que des informations techniques (heure, chemin de la requête, code et taille de la réponse), sans coordonnées ni adresses IP. Les requêtes vers le serveur transitent par Cloudflare, qui les traite en tant que fournisseur réseau : <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>Ce qu’il n’y a pas dans l’app</h2>
+<ul><li>Aucune inscription, aucun compte.</li><li>Aucune publicité, aucun outil d’analyse ni de pistage ; aucun SDK tiers qui collecte des données.</li><li>Aucun partage ni aucune vente de données, à qui que ce soit.</li></ul>
+<h2>Ce qui est stocké sur votre téléphone</h2>
+<p>Les voyages trouvés, vos réglages et les limites de villes téléchargées sont stockés uniquement sur votre appareil et supprimés en même temps que l’app. Les cartes et les vidéos ne sont enregistrées dans Photos ou partagées avec d’autres personnes que lorsque vous le choisissez.</p>
+<h2>Rapports de plantage</h2>
+<p>Si vous avez autorisé votre iPhone à partager les données d’analyse avec les développeurs d’apps, Apple peut nous transmettre des rapports de plantage anonymes. Ce choix se règle dans iOS : Réglages → Confidentialité et sécurité → Analyse et améliorations.</p>
+<h2>Quand vous nous écrivez</h2>
+<p>Les questions posées sur GitHub sont publiques : tout le monde peut les lire. Un rapport de diagnostic, si vous en joignez un, contient vos villes de domicile, le modèle de votre appareil et les dates de vos photos — retirez-en tout ce que vous ne souhaitez pas partager. Nous n’utilisons ces messages que pour vous répondre et corriger le problème.</p>
+<h2>Enfants</h2>
+<p>L’app ne collecte pas de données personnelles, y compris celles des enfants.</p>
+<h2>Modifications</h2>
+<p>Si cette politique change, la nouvelle version apparaîtra sur cette page avec une nouvelle date.</p>
+<h2>Nous contacter</h2>
+<p>Pour toute question sur la confidentialité, rendez-vous sur la page d’assistance : <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="es" data-lang="es">
+<h1>Política de privacidad</h1>
+<p class="updated">Última actualización: 13 de diciembre de 2026</p>
+<p class="intro">TripAtlas encuentra los viajes de tu fototeca. Hemos escrito esta política en un lenguaje sencillo: qué hace la app con los datos y qué sale de tu teléfono.</p>
+<h2>Tus fotos se quedan en tu teléfono</h2>
+<p>La app lee cuándo y dónde se tomaron tus fotos para encontrar tus viajes. Las fotos en sí y sus vistas previas no se suben a ninguna parte: la búsqueda de viajes, la selección de las mejores fotos, la detección de tickets y capturas de pantalla, las tarjetas y los vídeos se hacen en tu dispositivo. De los datos de tus fotos, a internet solo van las coordenadas: exactamente las que se describen a continuación.</p>
+<h2>Qué se envía a internet</h2>
+<p>Para obtener los nombres de los lugares y mostrar los límites de las ciudades, la app solo envía coordenadas (y, si buscas tu casa tú mismo, el texto que escribes), sin fotos, sin tu nombre y sin identificadores de dispositivo ni de cuenta.</p>
+<ul><li>Apple — para obtener los nombres de los lugares (geocodificación de iOS): las coordenadas de algunos puntos donde se tomaron fotos en cada viaje (separados al menos 10 km entre sí), las coordenadas de tu casa y el texto que escribes cuando buscas tu casa manualmente. Los mapas se cargan desde Mapas de Apple. Apple trata estas solicitudes conforme a su política de privacidad: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>El servidor de TripAtlas (geo.agstatus.online) — para mostrar los límites de las ciudades con datos de OpenStreetMap: el punto medio de tus fotos en cada ciudad. El servidor responde a la solicitud sin guardar nada: su registro solo recoge datos técnicos (la hora, la ruta de la solicitud, el código y el tamaño de la respuesta), sin coordenadas ni direcciones IP. Las solicitudes al servidor pasan por Cloudflare, que las procesa como proveedor de red: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>Lo que la app no tiene</h2>
+<ul><li>Ni registro ni cuentas.</li><li>Ni anuncios, ni herramientas de análisis, ni rastreo; tampoco SDK de terceros que recopilen datos.</li><li>Ni cesión ni venta de datos a nadie.</li></ul>
+<h2>Qué se guarda en tu teléfono</h2>
+<p>Los viajes encontrados, tus ajustes y los límites de ciudades descargados se guardan solo en tu dispositivo y se eliminan junto con la app. Las tarjetas y los vídeos se guardan en Fotos o se comparten con otras personas solo cuando tú lo eliges.</p>
+<h2>Informes de fallos</h2>
+<p>Si en tu iPhone has permitido compartir datos de análisis con los desarrolladores de apps, Apple puede enviarnos informes de fallos anónimos. Esto se configura en iOS: Ajustes → Privacidad y seguridad → Análisis y mejoras.</p>
+<h2>Cuando nos escribes</h2>
+<p>Las preguntas en GitHub son públicas: cualquiera puede leerlas. El informe de diagnóstico, si lo adjuntas, contiene tus ciudades «de casa», el modelo de tu dispositivo y las fechas de tus fotos: quita lo que no quieras compartir. Solo usamos estos mensajes para responderte y solucionar el problema.</p>
+<h2>Menores</h2>
+<p>La app no recopila datos personales, tampoco los de menores.</p>
+<h2>Cambios</h2>
+<p>Si esta política cambia, la nueva versión aparecerá en esta página con una fecha nueva.</p>
+<h2>Contacto</h2>
+<p>Haz tus preguntas sobre privacidad a través de la página de soporte: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="it" data-lang="it">
+<h1>Informativa sulla privacy</h1>
+<p class="updated">Ultimo aggiornamento: 13 dicembre 2026</p>
+<p class="intro">TripAtlas trova i viaggi nella tua libreria foto. Abbiamo scritto questa informativa in parole semplici: cosa fa l’app con i dati e cosa esce dal tuo telefono.</p>
+<h2>Le tue foto restano sul telefono</h2>
+<p>Per trovare i viaggi, l’app legge la data e il luogo di scatto delle tue foto. Le foto e le relative anteprime non vengono mai caricate: tutto avviene sul tuo dispositivo, dalla ricerca dei viaggi alla scelta degli scatti migliori, dal riconoscimento di scontrini e screenshot alla creazione di card e video. Tra le informazioni sulle tue foto, online vanno solo le coordinate — esattamente quelle descritte di seguito.</p>
+<h2>Cosa viene inviato online</h2>
+<p>Per mostrare i nomi dei luoghi e i confini delle città, l’app invia solo coordinate (e, se cerchi la casa da solo, il testo che digiti) — senza foto, senza il tuo nome e senza alcun identificativo del dispositivo o dell’account.</p>
+<ul><li>Apple — per determinare i nomi dei luoghi (geocodifica di iOS): le coordinate di alcuni luoghi di scatto in ogni viaggio (distanti almeno 10 km l’uno dall’altro), le coordinate della tua casa e il testo che digiti nella ricerca quando imposti la casa manualmente. Le mappe vengono caricate da Mappe di Apple. Apple gestisce queste richieste secondo la propria informativa sulla privacy: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>Il server TripAtlas (geo.agstatus.online) — per mostrare i confini delle città in base ai dati di OpenStreetMap: il punto medio delle tue foto in ciascuna città. Il server risponde alla richiesta e non conserva nulla: nel suo registro finiscono solo informazioni tecniche — orario, percorso della richiesta, codice e dimensione della risposta — senza coordinate e senza indirizzi IP. Le richieste al server passano attraverso Cloudflare, che le elabora in qualità di fornitore di rete: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>Cosa non c’è nell’app</h2>
+<ul><li>Registrazione e account.</li><li>Pubblicità, strumenti di analisi o tracciamento; SDK di terze parti che raccolgono dati.</li><li>Cessione o vendita di dati a terzi.</li></ul>
+<h2>Cosa viene conservato sul telefono</h2>
+<p>I viaggi trovati, le impostazioni e i confini delle città scaricati sono conservati solo sul tuo dispositivo e vengono eliminati insieme all’app. Card e video vengono salvati in Foto o condivisi con altri solo quando sei tu a sceglierlo.</p>
+<h2>Report sugli arresti anomali</h2>
+<p>Se su iPhone hai acconsentito a condividere i dati di analisi con gli sviluppatori di app, Apple può inviarci report anonimi sugli arresti anomali. Puoi gestire questa opzione in iOS: Impostazioni → Privacy e sicurezza → Analisi e miglioramenti.</p>
+<h2>Quando ci scrivi</h2>
+<p>Le domande su GitHub sono pubbliche: chiunque può leggerle. Il rapporto di diagnostica, se lo alleghi, contiene le tue città «di casa», il modello del dispositivo e le date delle foto — rimuovi ciò che non vuoi condividere. Usiamo questi messaggi solo per risponderti e risolvere il problema.</p>
+<h2>Minori</h2>
+<p>L’app non raccoglie dati personali, compresi quelli dei minori.</p>
+<h2>Modifiche</h2>
+<p>Se questa informativa cambierà, la nuova versione sarà pubblicata su questa pagina con una nuova data.</p>
+<h2>Contattaci</h2>
+<p>Per domande sulla privacy puoi scriverci tramite la pagina di assistenza: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="pt-BR" data-lang="pt-BR">
+<h1>Política de Privacidade</h1>
+<p class="updated">Atualizada em 13 de dezembro de 2026</p>
+<p class="intro">O TripAtlas encontra as viagens na sua biblioteca de fotos. Escrevemos esta política de um jeito simples: o que o app faz com os dados e o que sai do seu celular.</p>
+<h2>Suas fotos ficam no seu celular</h2>
+<p>O app lê a data e o local das suas fotos para encontrar as viagens. As fotos em si e as miniaturas nunca são enviadas: a busca de viagens, a escolha das melhores fotos, a identificação de recibos e capturas de tela, os cards e os vídeos — tudo é feito no seu aparelho. Das informações das suas fotos, só as coordenadas vão para a internet — exatamente as descritas abaixo.</p>
+<h2>O que vai para a internet</h2>
+<p>Para identificar os nomes dos lugares e mostrar os limites das cidades, o app envia apenas coordenadas (e, se você mesmo buscar a sua casa, o texto digitado) — sem fotos, sem o seu nome e sem nenhum identificador do aparelho ou da conta.</p>
+<ul><li>Apple — para identificar os nomes dos lugares (geocodificação do iOS): as coordenadas de alguns locais onde você tirou fotos em cada viagem (a pelo menos 10 km um do outro), as coordenadas da sua casa e o texto que você digita ao buscar sua casa manualmente. Os mapas são carregados do serviço Mapas da Apple. A Apple trata essas solicitações conforme a própria política de privacidade: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>O servidor do TripAtlas (geo.agstatus.online) — para mostrar os limites das cidades com dados do OpenStreetMap: o ponto médio das suas fotos em cada cidade. O servidor responde à solicitação e não armazena nada: o log registra apenas informações técnicas (horário, caminho da solicitação, código e tamanho da resposta), sem coordenadas e sem endereços IP. As solicitações ao servidor passam pela Cloudflare, que as processa como provedora de rede: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>O que o app não tem</h2>
+<ul><li>Cadastro e contas.</li><li>Anúncios, ferramentas de análise e rastreamento; SDKs de terceiros que coletam dados.</li><li>Repasse ou venda de dados a quem quer que seja.</li></ul>
+<h2>O que fica guardado no seu celular</h2>
+<p>As viagens encontradas, os ajustes e os limites de cidades baixados ficam guardados só no seu aparelho e são apagados junto com o app. Cards e vídeos só são salvos no app Fotos ou compartilhados com outras pessoas quando você quiser.</p>
+<h2>Relatórios de falhas</h2>
+<p>Se você permitiu que o iPhone compartilhe dados de análise com desenvolvedores de apps, a Apple pode nos enviar relatórios de falhas anonimizados. Você controla isso no iOS: Ajustes → Privacidade e Segurança → Análise e Melhorias.</p>
+<h2>Quando você nos escreve</h2>
+<p>As perguntas no GitHub são públicas: qualquer pessoa pode lê-las. O relatório de diagnóstico, se você anexá-lo, contém as cidades identificadas como sua casa, o modelo do seu aparelho e as datas das suas fotos — remova dele o que você não quiser compartilhar. Usamos essas mensagens apenas para responder a você e resolver o problema.</p>
+<h2>Crianças</h2>
+<p>O app não coleta dados pessoais, inclusive de crianças.</p>
+<h2>Alterações</h2>
+<p>Se esta política mudar, a nova versão será publicada nesta página com a data atualizada.</p>
+<h2>Fale conosco</h2>
+<p>Para dúvidas sobre privacidade, use a página de suporte: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="ja" data-lang="ja">
+<h1>プライバシーポリシー</h1>
+<p class="updated">最終更新日：2026年12月13日</p>
+<p class="intro">TripAtlasは、写真ライブラリから旅行を見つけるアプリです。このポリシーでは、アプリがデータをどのように扱い、何が端末の外に送られるのかを、わかりやすくまとめました。</p>
+<h2>写真は端末の中にとどまります</h2>
+<p>アプリは旅行を見つけるために、写真の撮影日時と撮影場所を読み取ります。写真そのものとプレビューがアップロードされることはありません。旅行の検出、ベストショットの選定、レシートやスクリーンショットの判別、カードや動画の作成は、すべてお使いの端末内で行われます。写真に関する情報のうち、インターネットに送信されるのは以下で説明する座標だけです。</p>
+<h2>インターネットに送信されるもの</h2>
+<p>地名を判定し、都市の境界を表示するため、アプリは座標だけを送信します（自宅を手動で検索した場合は、入力したテキストも送信します）。写真、氏名、端末やアカウントの識別子は含まれません。</p>
+<ul><li>Appleには、地名の判定（iOSのジオコーディング）のため、各旅行で写真を撮影した場所のうち数か所（互いに10km以上離れた地点）の座標、自宅の座標、自宅を手動で検索する際に入力するテキストを送信します。地図はAppleマップから読み込まれます。これらのリクエストは、Appleが同社のプライバシーポリシーに基づいて処理します：<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>TripAtlasのサーバー（geo.agstatus.online）には、OpenStreetMapのデータをもとに都市の境界を表示するため、各都市で撮影した写真の位置を平均した地点の座標を送信します。サーバーはリクエストに応答するだけで、何も保存しません。ログに残るのは、技術的な情報（時刻、リクエストのパス、レスポンスのコードとサイズ）だけで、座標もIPアドレスも含まれません。サーバーへのリクエストはCloudflareを経由し、Cloudflareがネットワークプロバイダーとしてこれを処理します：<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>このアプリにないもの</h2>
+<ul><li>会員登録やアカウント。</li><li>広告、アナリティクス、トラッキング。データを収集するサードパーティ製SDK。</li><li>第三者へのデータの提供や販売。</li></ul>
+<h2>端末に保存されるもの</h2>
+<p>見つかった旅行、設定、ダウンロードした都市の境界は、お使いの端末にのみ保存され、アプリを削除すると一緒に削除されます。カードや動画が「写真」に保存されたり、ほかの人と共有されたりするのは、ご自身でそう選んだときだけです。</p>
+<h2>クラッシュレポート</h2>
+<p>iPhoneで解析データをアプリのデベロッパと共有することを許可している場合、Appleが匿名のクラッシュレポートを私たちに提供することがあります。この設定は、iOSの「設定 → プライバシーとセキュリティ → 解析および改善」で変更できます。</p>
+<h2>お問い合わせいただく場合</h2>
+<p>GitHubに投稿された質問は公開されており、誰でも閲覧できます。診断レポートには、自宅の都市名、端末の機種、写真の撮影日が含まれます。添付する場合は、共有したくない情報を削除してください。お寄せいただいたメッセージは、ご質問への回答と問題の解決のためにのみ使用します。</p>
+<h2>お子さまについて</h2>
+<p>このアプリは、お子さまのデータを含め、個人データを収集しません。</p>
+<h2>ポリシーの変更</h2>
+<p>このポリシーを変更した場合は、改訂版を新しい日付とともにこのページに掲載します。</p>
+<h2>お問い合わせ</h2>
+<p>プライバシーに関するご質問は、サポートページからお寄せください：<a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="ko" data-lang="ko">
+<h1>개인정보 처리방침</h1>
+<p class="updated">최종 업데이트: 2026년 12월 13일</p>
+<p class="intro">TripAtlas는 사진 보관함에서 여행을 찾아 줍니다. 이 방침은 쉬운 말로 썼습니다. 앱이 데이터를 어떻게 다루는지, 그리고 무엇이 휴대폰 밖으로 나가는지 알려 드립니다.</p>
+<h2>사진은 휴대폰에 남습니다</h2>
+<p>앱은 여행을 찾기 위해 사진을 찍은 날짜와 장소를 읽습니다. 사진 자체와 미리보기는 어디에도 업로드되지 않습니다. 여행 찾기, 베스트 컷 고르기, 영수증과 스크린샷 인식, 카드와 영상 만들기는 모두 기기에서 이루어집니다. 사진 정보 중 인터넷으로 전송되는 것은 아래에 설명한 좌표뿐입니다.</p>
+<h2>인터넷으로 전송되는 정보</h2>
+<p>장소 이름을 확인하고 도시 경계를 표시하기 위해 앱은 좌표만 전송합니다(집을 직접 검색하면 입력한 검색어도 함께 전송됩니다). 사진도, 사용자의 이름도, 기기나 계정 식별자도 보내지 않습니다.</p>
+<ul><li>Apple에는 iOS 지오코딩으로 장소 이름을 확인하기 위해 다음 정보를 보냅니다: 여행마다 사진을 찍은 장소 중 서로 10km 이상 떨어진 몇 곳의 좌표, 집의 좌표, 집을 직접 검색할 때 입력하는 텍스트. 지도는 Apple 지도에서 불러옵니다. 이 요청은 Apple이 자체 개인정보 처리방침에 따라 처리합니다: <a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>TripAtlas 서버(geo.agstatus.online)에는 OpenStreetMap 데이터를 바탕으로 도시 경계를 표시하기 위해 각 도시에서 찍은 사진들의 중심점을 보냅니다. 서버는 요청에 응답할 뿐 아무것도 저장하지 않습니다. 서버 로그에는 기술 정보(시간, 요청 경로, 응답 코드와 크기)만 남으며, 좌표와 IP 주소는 기록되지 않습니다. 서버로 가는 요청은 Cloudflare를 거치며, Cloudflare는 네트워크 제공업체로서 이 요청을 처리합니다: <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>앱에 없는 것</h2>
+<ul><li>회원가입과 계정</li><li>광고·분석·추적 기능, 데이터를 수집하는 타사 SDK</li><li>누구에게든 데이터를 제공하거나 판매하는 일</li></ul>
+<h2>휴대폰에 저장되는 정보</h2>
+<p>찾은 여행, 설정, 내려받은 도시 경계는 기기에만 저장되며 앱을 지우면 함께 삭제됩니다. 카드와 영상은 사용자가 직접 선택할 때만 ‘사진’ 앱에 저장되거나 다른 사람과 공유됩니다.</p>
+<h2>충돌 보고서</h2>
+<p>iPhone에서 앱 개발자와 분석 정보를 공유하도록 허용했다면, Apple이 익명 처리된 충돌 보고서를 저희에게 전달할 수 있습니다. 이 설정은 iOS에서 관리할 수 있습니다: 설정 → 개인정보 보호 및 보안 → 분석 및 향상.</p>
+<h2>저희에게 문의할 때</h2>
+<p>GitHub에 남긴 질문은 공개되어 누구나 볼 수 있습니다. 인식 진단 보고서를 첨부할 경우, 보고서에는 집이 있는 도시, 기기 모델, 사진을 찍은 날짜가 들어 있습니다. 공유하고 싶지 않은 내용은 지워 주세요. 보내 주신 내용은 답변을 드리고 문제를 해결하는 데에만 사용합니다.</p>
+<h2>아동</h2>
+<p>앱은 아동의 개인정보를 포함해 어떠한 개인정보도 수집하지 않습니다.</p>
+<h2>방침 변경</h2>
+<p>이 방침이 바뀌면 새 버전이 새 날짜와 함께 이 페이지에 게시됩니다.</p>
+<h2>문의하기</h2>
+<p>개인정보에 관한 질문은 지원 페이지에 남겨 주세요: <a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+<article lang="zh-Hans" data-lang="zh-Hans">
+<h1>隐私政策</h1>
+<p class="updated">更新日期：2026 年 12 月 13 日</p>
+<p class="intro">TripAtlas 会从你的照片图库中找出旅行。这份政策我们尽量写得通俗直白：应用会如何处理数据，以及哪些信息会离开你的手机。</p>
+<h2>照片留在你的手机上</h2>
+<p>为了找出你的旅行，应用会读取照片的拍摄时间和地点。照片本身和缩略图都不会上传到任何地方：查找旅行、挑选最佳照片、识别收据和截屏、生成卡片和视频，全部在你的设备上完成。在照片的各项信息中，只有坐标会联网发送——仅限下文所述的这些。</p>
+<h2>哪些信息会联网发送</h2>
+<p>为了确定地点名称并显示城市边界，应用只发送坐标（如果你手动搜索家的位置，还会发送你输入的文字）——不含照片、不含你的姓名，也不含设备或账户标识符。</p>
+<ul><li>发给 Apple，用于确定地点名称（iOS 地理编码）：每次旅行中几处拍摄地点的坐标（彼此相距至少 10 公里）、你家的坐标，以及你手动搜索家的位置时输入的文字。地图从 Apple 地图加载。这些请求由 Apple 按其隐私政策处理：<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a></li><li>发给 TripAtlas 服务器（geo.agstatus.online），用于根据 OpenStreetMap 数据显示城市边界：你在每个城市所拍照片的平均位置。服务器响应请求后不保存任何内容：日志中只记录技术信息——时间、请求路径、响应状态码和响应大小，不含坐标，也不含 IP 地址。发往服务器的请求会经过 Cloudflare，由其作为网络服务提供商进行处理：<a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li></ul>
+<h2>应用中没有以下内容</h2>
+<ul><li>注册和账户。</li><li>广告、分析和跟踪，以及会收集数据的第三方 SDK。</li><li>向任何人共享或出售数据的行为。</li></ul>
+<h2>手机上存储了什么</h2>
+<p>找到的旅行、你的设置和已下载的城市边界只存储在你的设备上，删除应用时会一并删除。只有在你自己选择时，卡片和视频才会存储到“照片”或分享给他人。</p>
+<h2>崩溃报告</h2>
+<p>如果你允许 iPhone 与应用开发者共享分析数据，Apple 可能会向我们发送匿名的崩溃报告。你可以在 iOS 中管理这项设置：设置 → 隐私与安全性 → 分析与改进。</p>
+<h2>当你联系我们时</h2>
+<p>GitHub 上的提问是公开的，任何人都能看到。如果你附上诊断报告，报告中包含你家所在的城市、设备型号和照片的拍摄日期——请删去其中你不想分享的内容。我们只会将这类消息用于回复你和修复问题。</p>
+<h2>儿童</h2>
+<p>应用不收集个人信息，包括儿童的个人信息。</p>
+<h2>政策变更</h2>
+<p>如果本政策有变更，新版本会发布在此页面上，并注明新的日期。</p>
+<h2>联系我们</h2>
+<p>如有隐私方面的问题，请在支持页面提出：<a href="https://geo.agstatus.online/support">https://geo.agstatus.online/support</a></p>
+</article>
+</main>
+<footer>TripAtlas · <a href="/privacy">Privacy</a> · <a href="/support">Support</a></footer>
+</body>
+</html>

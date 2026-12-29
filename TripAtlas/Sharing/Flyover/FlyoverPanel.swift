@@ -83,9 +83,9 @@ struct FlyoverPanel: View {
                 Button(L("Попробовать снова")) { model.build() }
                     .buttonStyle(.borderedProminent)
             }
-            .padding(20)
+            .padding(16)
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .padding(20)
+            .padding(10)
         }
     }
 

@@ -358,6 +358,7 @@ struct TripDetailView: View {
                 .shadow(color: Theme.rose.opacity(0.3), radius: 12, y: 6)
             }
             .buttonStyle(PressableButtonStyle())
+            .accessibilityIdentifier("trip.share")
 
             Button { openShare(.video) } label: {
                 VStack(spacing: 2) {
