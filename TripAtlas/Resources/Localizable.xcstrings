@@ -4841,6 +4841,71 @@
         }
       }
     },
+    "Если в поездке не хватает города или страны, хотя фото оттуда есть." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Falls in einer Reise eine Stadt oder ein Land fehlt, obwohl du Fotos von dort hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this if a trip is missing a city or country you have photos from."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Úsalo si a un viaje le falta una ciudad o un país del que tienes fotos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À utiliser s’il manque à un voyage une ville ou un pays dont vous avez des photos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da usare se in un viaggio manca una città o un paese di cui hai foto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真があるのに、旅行に都市や国が表示されない場合に使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사진이 있는데도 여행에 도시나 국가가 빠져 있을 때 사용하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use se faltar em uma viagem uma cidade ou um país de onde você tem fotos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если в поездке не хватает города или страны, хотя фото оттуда есть."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果旅行中缺少你拍过照片的城市或国家，请使用此功能。"
+          }
+        }
+      }
+    },
     "Если поездок нашлось меньше, чем было, — здесь видно почему. Отчёт можно отправить разработчику." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6856,6 +6921,71 @@
         }
       }
     },
+    "Найдено, но ещё не добавлено поездок: %@. Откройте «Новые поездки» на главном экране и нажмите «Создать все»." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefundene, aber noch nicht hinzugefügte Reisen: %@. Öffne „Neue Reisen“ auf dem Startbildschirm und tippe auf „Alle erstellen“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trips found but not added yet: %@. Open “New trips” on the home screen and tap “Create all”."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viajes encontrados pero aún no añadidos: %@. Abre «Viajes nuevos» en la pantalla principal y toca «Crear todos»."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voyages trouvés mais pas encore ajoutés : %@. Ouvrez « Nouveaux voyages » sur l’écran d’accueil et touchez « Tout créer »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viaggi trovati ma non ancora aggiunti: %@. Apri «Nuovi viaggi» nella schermata principale e tocca «Crea tutti»."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "見つかったものの未追加の旅行：%@。ホーム画面の「新しい旅行」を開き、「すべて作成」をタップしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "찾았지만 아직 추가하지 않은 여행: %@. 홈 화면에서 ‘새 여행’을 열고 ‘모두 만들기’를 탭하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viagens encontradas, mas ainda não adicionadas: %@. Abra “Novas viagens” na tela inicial e toque em “Criar todas”."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найдено, но ещё не добавлено поездок: %@. Откройте «Новые поездки» на главном экране и нажмите «Создать все»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已找到但尚未添加的旅行：%@。请在主屏幕打开“新旅行”，然后点按“全部创建”。"
+          }
+        }
+      }
+    },
     "Найдите свой город через поиск выше, чтобы указать дом вручную." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8607,6 +8737,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "大洋洲"
+          }
+        }
+      }
+    },
+    "Определить города заново" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Städte neu erkennen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detect cities again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a detectar las ciudades"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détecter à nouveau les villes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rileva di nuovo le città"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "都市を再検出"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도시 다시 찾기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detectar cidades novamente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Определить города заново"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新识别城市"
           }
         }
       }
@@ -11016,6 +11211,71 @@
         }
       }
     },
+    "Приложение заново найдёт города и страны во всех поездках. Места, которые вы убирали вручную, могут вернуться. На большую медиатеку уйдёт много времени — не сворачивайте приложение." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App erkennt Städte und Länder in allen Reisen neu. Manuell entfernte Orte können wieder erscheinen. Bei einer großen Mediathek dauert das lange – lass die App geöffnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app will detect cities and countries in all trips again. Places you removed manually may come back. A large library takes a long time — keep the app open."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La app volverá a detectar ciudades y países en todos los viajes. Los lugares que quitaste manualmente pueden reaparecer. Con una fototeca grande tardará mucho: mantén la app abierta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app détectera à nouveau les villes et pays de tous les voyages. Les lieux retirés manuellement peuvent réapparaître. Avec une grande photothèque, c’est long : gardez l’app ouverte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’app rileverà di nuovo città e paesi in tutti i viaggi. I luoghi rimossi manualmente potrebbero ricomparire. Con una libreria grande ci vorrà molto tempo: tieni aperta l’app."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての旅行の都市と国を再検出します。手動で削除した場所が再び表示されることがあります。写真が多いと時間がかかるため、アプリは開いたままにしてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 여행의 도시와 국가를 다시 찾습니다. 직접 제거한 장소가 다시 나타날 수 있습니다. 사진이 많으면 오래 걸리니 앱을 열어 두세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O app vai detectar novamente as cidades e os países de todas as viagens. Lugares removidos manualmente podem voltar. Com uma biblioteca grande, isso demora: mantenha o app aberto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение заново найдёт города и страны во всех поездках. Места, которые вы убирали вручную, могут вернуться. На большую медиатеку уйдёт много времени — не сворачивайте приложение."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App 将重新识别所有旅行中的城市和国家。你手动移除的地点可能会重新出现。照片较多时需要较长时间，请保持 App 打开。"
+          }
+        }
+      }
+    },
     "Приложение не видит ни одного снимка." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11142,6 +11402,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "应用判断这些是收据、文件或屏幕、白板照片，已从旅行、卡片和视频中移除。请选择要恢复的照片。"
+          }
+        }
+      }
+    },
+    "Проверяю города: %@ из %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Städte werden geprüft: %@ von %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking cities: %@ of %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando ciudades: %@ de %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification des villes : %@ sur %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo città: %@ di %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "都市を確認中：%@/%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도시 확인 중: %@/%@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificando cidades: %@ de %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверяю города: %@ из %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查城市：%@/%@"
           }
         }
       }
@@ -15107,6 +15432,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有家的照片：%@"
+          }
+        }
+      }
+    },
+    "Фото в поездках без города: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reisefotos ohne Stadt: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trip photos without a city: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos de viajes sin ciudad: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos de voyage sans ville : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto di viaggio senza città: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "都市が不明な旅行写真：%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도시가 없는 여행 사진: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotos de viagens sem cidade: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фото в поездках без города: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有城市的旅行照片：%@"
           }
         }
       }

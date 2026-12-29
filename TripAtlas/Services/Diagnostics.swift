@@ -30,6 +30,8 @@ struct ScanReport: Codable, Identifiable {
     var skippedOverlap = 0
     var skippedDismissed = 0
     var suggested = 0
+    /// Фото в созданных поездках, для которых не определён город. Нет в отчётах прошлых версий.
+    var photosWithoutPlace: Int?
 }
 
 // MARK: - Подсказки
@@ -40,6 +42,9 @@ extension ScanReport {
         var result: [String] = []
         let lib = library
 
+        if suggested > 0 && existingTrips > 0 {
+            result.append(L("Найдено, но ещё не добавлено поездок: %@. Откройте «Новые поездки» на главном экране и нажмите «Создать все».", "\(suggested)"))
+        }
         if access == "limited" {
             result.append(L("Доступ только к выбранным фото (%@ шт.) — поездки ищутся только среди них. Нужен полный доступ: Настройки → Путешествия → Фото → «Полный доступ».", "\(lib.total)"))
         }
@@ -150,6 +155,9 @@ extension ScanReport {
         lines.append(L("Найдено поездок: %@ · уже создано: %@", "\(found)", "\(existingTrips)"))
         lines.append(L("Пропущено: уже созданы %@, пересекаются по датам %@, скрыты %@", "\(skippedExisting)", "\(skippedOverlap)", "\(skippedDismissed)"))
         lines.append(L("Предложено новых: %@", "\(suggested)"))
+        if let photosWithoutPlace {
+            lines.append(L("Фото в поездках без города: %@", "\(photosWithoutPlace)"))
+        }
         return lines.joined(separator: "\n")
     }
 

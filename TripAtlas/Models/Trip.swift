@@ -52,6 +52,15 @@ struct TripDay: Identifiable {
     let cities: [Place]
 }
 
+/// Насколько полно определены города поездки.
+enum PlacesState {
+    /// Создана прошлой версией: часть мест могла потеряться.
+    static let legacy = 0
+    static let complete = 1
+    /// Геокодер ответил не на все запросы — попробуем ещё раз.
+    static let incomplete = 2
+}
+
 @Model
 final class Trip {
     /// Идентификатор первого фото поездки — стабильная «подпись» найденной поездки.
@@ -72,6 +81,10 @@ final class Trip {
     var photoScores: [String: Double] = [:]
     /// Фото уже проверены на служебные.
     var photosAnalyzed = false
+    /// Как определены города, см. `PlacesState`. У поездок из прошлых версий — `legacy`.
+    var placesState = 0
+    /// Фото, у которых пользователь сам убрал город: повторное определение их не трогает.
+    var excludedAssets: [String] = []
 
     init(signature: String,
          title: String,
@@ -132,10 +145,16 @@ extension Trip {
         places.first { $0.assetIDs?.contains(assetID) == true }
     }
 
-    /// Удаляет места. Если название было сгенерировано автоматически — пересобирает его.
+    /// Удаляет места по просьбе пользователя и запоминает их фото.
     func removePlaces(where shouldRemove: (Place) -> Bool) {
+        excludedAssets += places.filter(shouldRemove).flatMap { $0.assetIDs ?? [] }
+        replacePlaces(places.filter { !shouldRemove($0) })
+    }
+
+    /// Меняет места. Если название было сгенерировано автоматически — пересобирает его.
+    func replacePlaces(_ new: [Place]) {
         let autoTitle = TripTitleBuilder.title(for: places, start: startDate)
-        places.removeAll(where: shouldRemove)
+        places = new
         if title == autoTitle {
             title = TripTitleBuilder.title(for: places, start: startDate)
         }
@@ -149,6 +168,7 @@ extension Trip {
     /// Если в городе не осталось фото — город удаляется из поездки.
     func unassign(_ assetID: String) {
         guard let index = places.firstIndex(where: { $0.assetIDs?.contains(assetID) == true }) else { return }
+        excludedAssets.append(assetID)
         var place = places[index]
         place.assetIDs?.removeAll { $0 == assetID }
         let remaining = place.assetIDs ?? []

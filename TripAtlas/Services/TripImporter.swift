@@ -25,6 +25,9 @@ final class TripImporter {
     private(set) var isCreatingAll = false
     /// Созданные за этот запуск: сканирование, начатое до создания, не предложит их повторно.
     private var createdIDs: Set<String> = []
+    private let pending = PendingCreation()
+    /// Проверка городов в уже созданных поездках: «3 из 14».
+    private(set) var placesProgress: (current: Int, total: Int)?
 
     var isCreating: Bool { creationTotal > 0 }
     /// Номер поездки, которая создаётся сейчас.
@@ -63,6 +66,10 @@ final class TripImporter {
         report.system = UIDevice.current.systemVersion
         report.access = Self.accessName(status)
         report.existingTrips = existing.count
+        report.photosWithoutPlace = existing.reduce(0) { sum, trip in
+            let placed = Set(trip.places.flatMap { $0.assetIDs ?? [] })
+            return sum + trip.assetIdentifiers.filter { !placed.contains($0) }.count
+        }
 
         guard status == .authorized || status == .limited else {
             phase = .denied
@@ -156,16 +163,9 @@ final class TripImporter {
             finish(candidate.id)
         }
 
-        // 1. Геокодируем опорные точки (не ближе 10 км друг к другу).
-        let anchors = TripDetector.placeAnchors(candidate.photos, minSpacingKm: 10, limit: 30)
-        var anchorPlaces: [Place?] = []
-        for anchor in anchors {
-            let place = await GeocodingService.shared.place(latitude: anchor.latitude, longitude: anchor.longitude)
-            anchorPlaces.append(place.city != nil || place.country != nil ? place : nil)
-        }
+        pending.started(candidate.id)
 
-        // 2. Раскладываем все фото по городам и строим зоны.
-        let places = ZoneBuilder.zones(photos: candidate.photos, anchors: anchors, places: anchorPlaces)
+        let (places, failed) = await findPlaces(candidate.photos)
 
         let trip = Trip(
             signature: candidate.id,
@@ -180,8 +180,16 @@ final class TripImporter {
             },
             places: places
         )
+        trip.placesState = failed == 0 ? PlacesState.complete : PlacesState.incomplete
         context.insert(trip)
-        try? context.save()
+        do {
+            try context.save()
+        } catch {
+            // Не сохранилось — оставляем в «Новых поездках», а не теряем молча.
+            Diagnostics.logger.error("Поездка не сохранилась: \(error.localizedDescription, privacy: .public)")
+            context.delete(trip)
+            return
+        }
         createdIDs.insert(candidate.id)
         candidates.removeAll { $0.id == candidate.id }
         BoundaryStore.prefetch(places)
@@ -189,11 +197,23 @@ final class TripImporter {
     }
 
     func createAll(in context: ModelContext) async {
+        await create(candidates, in: context)
+    }
+
+    /// Продолжает создание, прерванное закрытием приложения. Вызывать после сканирования.
+    func resumeCreation(in context: ModelContext) async {
+        guard !isDemo, !isCreating, phase == .ready else { return }
+        let ids = pending.resumable(among: candidates.map(\.id))
+        let batch = candidates.filter { ids.contains($0.id) }
+        guard !batch.isEmpty else { return }
+        await create(batch, in: context)
+    }
+
+    private func create(_ batch: [TripDetector.Candidate], in context: ModelContext) async {
         guard !isCreatingAll else { return }
         isCreatingAll = true
         defer { isCreatingAll = false }
 
-        let batch = candidates
         for candidate in batch { enqueue(candidate.id) }
         for candidate in batch where !creatingIDs.contains(candidate.id) {
             await createTrip(from: candidate, in: context)
@@ -203,10 +223,12 @@ final class TripImporter {
 
     private func enqueue(_ id: String) {
         if queuedIDs.insert(id).inserted { creationTotal += 1 }
+        pending.add(id)
     }
 
     /// Повторный вызов для той же поездки ничего не меняет.
     private func finish(_ id: String) {
+        pending.finished(id)
         guard queuedIDs.remove(id) != nil else { return }
         creationDone += 1
         if queuedIDs.isEmpty {
@@ -231,6 +253,119 @@ final class TripImporter {
         }.value
         trip.places = ZoneBuilder.assign(photos: samples, to: trip.places)
         try? context.save()
+    }
+
+    // MARK: - Города
+
+    /// Города по фото. `failed` — сколько точек геокодер не смог определить.
+    private func findPlaces(_ photos: [PhotoSample]) async -> (places: [Place], failed: Int) {
+        let inFlight = ZoneBuilder.inFlightIDs(photos)
+        let anchors = PlacePlanner.anchors(photos.filter { !inFlight.contains($0.id) }).map(\.photo)
+        let (found, failed) = await resolve(anchors)
+        return (ZoneBuilder.zones(photos: photos, anchors: anchors, places: found), failed)
+    }
+
+    /// Города точек по порядку; `nil` — ни города, ни страны (море) или геокодер не ответил.
+    private func resolve(_ anchors: [PhotoSample]) async -> (places: [Place?], failed: Int) {
+        var places: [Place?] = []
+        var failed = 0
+        for anchor in anchors {
+            let place = await GeocodingService.shared.resolve(latitude: anchor.latitude, longitude: anchor.longitude)
+            if place == nil { failed += 1 }
+            places.append(place.flatMap { $0.city != nil || $0.country != nil ? $0 : nil })
+        }
+        return (places, failed)
+    }
+
+    /// Дополняет города в поездках из прошлых версий и там, где геокодер ответил не на всё.
+    /// Идёт в фоне по одной поездке; новые поездки важнее, поэтому им уступает.
+    func repairPlaces(_ trips: [Trip], in context: ModelContext) async {
+        guard !isDemo, placesProgress == nil, !isCreating else { return }
+        let todo = trips.filter { $0.placesState != PlacesState.complete }
+        guard !todo.isEmpty else { return }
+        placesProgress = (1, todo.count)
+        defer { placesProgress = nil }
+
+        for (index, trip) in todo.enumerated() {
+            guard !isCreating else { return }
+            placesProgress = (index + 1, todo.count)
+            guard trip.modelContext != nil else { continue }
+            if trip.placesState == PlacesState.legacy {
+                await addMissedPlaces(to: trip, in: context)
+            } else {
+                await rebuildPlaces(of: trip, keepExcluded: true, in: context)
+            }
+        }
+    }
+
+    /// Определяет города во всех поездках с нуля — по просьбе пользователя.
+    func rebuildAllPlaces(_ trips: [Trip], in context: ModelContext) async {
+        guard !isDemo, placesProgress == nil, !trips.isEmpty else { return }
+        placesProgress = (1, trips.count)
+        defer { placesProgress = nil }
+        for (index, trip) in trips.enumerated() {
+            placesProgress = (index + 1, trips.count)
+            guard trip.modelContext != nil else { continue }
+            await rebuildPlaces(of: trip, keepExcluded: false, in: context)
+        }
+    }
+
+    private func addMissedPlaces(to trip: Trip, in context: ModelContext) async {
+        await backfillAssignments(trip, in: context)
+        guard trip.modelContext != nil else { return }
+        let samples = await self.samples(of: trip)
+        guard !samples.isEmpty else { return }   // нет доступа к фото — проверим в другой раз
+        let inFlight = ZoneBuilder.inFlightIDs(samples)
+        let legacy = PlacePlanner.legacyAnchors(samples)
+        let missed = PlacePlanner.missedAnchors(samples.filter { !inFlight.contains($0.id) }, legacy: legacy)
+        let (found, failed) = await resolve(missed)
+        guard trip.modelContext != nil else { return }   // поездку успели удалить
+
+        let hidden = Set(trip.hiddenAssets.map(\.id))
+        apply(PlacePlanner.absorb(photos: samples.filter { !hidden.contains($0.id) }, places: trip.places,
+                                  legacy: legacy, missed: Array(zip(missed, found)).map { (anchor: $0.0, place: $0.1) },
+                                  excluded: Set(trip.excludedAssets)), to: trip)
+        if failed == 0 { trip.placesState = PlacesState.complete }
+        try? context.save()
+    }
+
+    private func rebuildPlaces(of trip: Trip, keepExcluded: Bool, in context: ModelContext) async {
+        let samples = await self.samples(of: trip)
+        guard !samples.isEmpty else { return }
+        let (all, failed) = await findPlaces(samples)
+        guard trip.modelContext != nil else { return }
+        // Геокодер ответил не на всё: полные данные неполными не заменяем.
+        guard failed == 0 || trip.placesState == PlacesState.incomplete, !all.isEmpty else { return }
+
+        if !keepExcluded { trip.excludedAssets = [] }
+        let skipped = Set(trip.hiddenAssets.map(\.id)).union(trip.excludedAssets)
+        let byID = Dictionary(samples.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        let places = all.compactMap { place -> Place? in
+            let ids = (place.assetIDs ?? []).filter { !skipped.contains($0) }
+            guard !ids.isEmpty else { return nil }
+            return ZoneBuilder.makeZone(base: place, photos: ids.compactMap { byID[$0] })
+        }
+        apply(places, to: trip)
+        trip.placesState = failed == 0 ? PlacesState.complete : PlacesState.incomplete
+        try? context.save()
+    }
+
+    /// Все фото поездки, включая скрытые, по времени.
+    private func samples(of trip: Trip) async -> [PhotoSample] {
+        let ids = trip.assetIdentifiers + trip.hiddenAssets.map(\.id)
+        return await Task.detached(priority: .utility) {
+            PhotoLibraryService.samples(for: ids).sorted { $0.date < $1.date }
+        }.value
+    }
+
+    private func apply(_ places: [Place], to trip: Trip) {
+        guard places != trip.places else { return }
+        trip.replacePlaces(places.map { place in
+            var p = place
+            if let ids = p.assetIDs, !ids.isEmpty { p.coverAssetID = trip.bestPhoto(in: ids) }
+            return p
+        })
+        BoundaryStore.prefetch(trip.places)
     }
 
     /// Убирает страну из всех поездок (например, если фото из самолёта определились неверно).

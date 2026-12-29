@@ -15,7 +15,10 @@ struct SettingsView: View {
     @State private var clearing = false
     @State private var manualHome: ManualHome?
 
+    @Environment(TripImporter.self) private var importer
     @Query private var dismissed: [DismissedSuggestion]
+    @Query private var trips: [Trip]
+    @State private var confirmRebuild = false
 
     var body: some View {
         NavigationStack {
@@ -80,6 +83,30 @@ struct SettingsView: View {
                     .disabled(dismissed.isEmpty)
                 } footer: {
                     Text(L("Скрытые и удалённые поездки снова начнут предлагаться."))
+                }
+
+                Section {
+                    Button { confirmRebuild = true } label: {
+                        HStack {
+                            if let progress = importer.placesProgress {
+                                Text(L("Проверяю города: %@ из %@", "\(progress.current)", "\(progress.total)"))
+                                Spacer()
+                                ProgressView()
+                            } else {
+                                Text(L("Определить города заново"))
+                            }
+                        }
+                    }
+                    .disabled(importer.placesProgress != nil || importer.isCreating || importer.isDemo || trips.isEmpty)
+                } footer: {
+                    Text(L("Если в поездке не хватает города или страны, хотя фото оттуда есть."))
+                }
+                .confirmationDialog(L("Определить города заново"), isPresented: $confirmRebuild, titleVisibility: .visible) {
+                    Button(L("Определить города заново")) {
+                        Task { await importer.rebuildAllPlaces(trips, in: context) }
+                    }
+                } message: {
+                    Text(L("Приложение заново найдёт города и страны во всех поездках. Места, которые вы убирали вручную, могут вернуться. На большую медиатеку уйдёт много времени — не сворачивайте приложение."))
                 }
 
                 Section {

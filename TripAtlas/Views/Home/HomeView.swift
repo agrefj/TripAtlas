@@ -335,6 +335,11 @@ struct HomeView: View {
     private func rescan() async {
         await importer.scan(existing: trips, dismissed: Set(dismissed.map(\.signature)))
         if !importer.candidates.isEmpty && trips.isEmpty { showSuggestions = true }
+        // Сначала доделываем прерванное создание, потом проверяем города в готовых поездках.
+        Task {
+            await importer.resumeCreation(in: context)
+            await importer.repairPlaces(trips, in: context)
+        }
     }
 }
 
